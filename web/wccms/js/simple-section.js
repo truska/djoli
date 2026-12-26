@@ -6,9 +6,11 @@
         toggle.setAttribute('aria-expanded', String(!collapsed));
         toggle.querySelector('span').textContent = collapsed ? 'Show menu' : 'Hide menu';
     }
-    toggle.addEventListener('click', updateMenu);
-    window.addEventListener('resize', updateMenu);
-    updateMenu();
+    if (toggle) {
+        toggle.addEventListener('click', updateMenu);
+        window.addEventListener('resize', updateMenu);
+        updateMenu();
+    }
     var tabs = Array.from(document.querySelectorAll('.editor-tab'));
     function selectTab(tab, focus) {
         tabs.forEach(function (item) {

@@ -1,3 +1,4 @@
+<?php if (!CmsAccess::isTech($user ?? null)) return; ?>
 <!-- START sidebar -->
 <!-- TruskaCMS ver 4.1.0 -->
 

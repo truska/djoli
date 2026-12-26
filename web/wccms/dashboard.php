@@ -7,14 +7,17 @@ error_reporting(0);
 //error_reporting(1);
 $simpleDashboard = true;
 $pageType = '' ; // Used to prevent controller/formField.php from Loading on Preference editing page(s)
-include('setting/main-top-files.php'); 
+include('setting/main-top-files.php');
+require_once __DIR__.'/controllers/siteStructure.php';
+$cmsIsTech=CmsAccess::isTech($user);
+$cmsCanSettings=structureAccess($USER->getUserRole() ?? [],2,'recordPreferences.php');
 ?>
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
    <?php
-        include("controllers/dashboard.php");
+        if ($cmsIsTech) include("controllers/dashboard.php");
         include("include/header-code.php");
    ?>
    <!-- Ensure Bootstrap CSS is included -->
@@ -47,11 +50,13 @@ include('setting/main-top-files.php');
             document.body.classList.add('is-sidebar-nav-open');
         }
     </script>
+    <?php if ($cmsIsTech): ?>
     <script type="text/javascript">
         var counts = <?php echo json_encode($allCountsDataBySection); ?>;
         var sectionNames = <?php echo json_encode($sectionNames); ?>;
         console.log(counts);
     </script>
+    <?php endif; ?>
 
    <section id="container" data-top="dashboard|">
       <?php
@@ -72,6 +77,7 @@ include('setting/main-top-files.php');
                            <div class="content">
                                <div class="row dash-cols">
                                    <div class="col-sm-12 col-md-12">
+                                       <?php if ($cmsIsTech): ?>
                                        <ul class="nav nav-tabs" role="tablist" aria-label="Dashboard">
                                            <li class="nav-item">
                                                <a class="nav-link active" id="home-tab" href="#cms-home" data-toggle="tab" role="tab" aria-controls="cms-home" aria-selected="true">Home</a>
@@ -83,9 +89,10 @@ include('setting/main-top-files.php');
                                                <a class="nav-link" id="stats-tab" href="#stats" data-toggle="tab" role="tab" aria-controls="stats" aria-selected="false">Stats</a>
                                            </li>
                                        </ul>
+                                       <?php endif; ?>
 
                                        <div class="tab-content mt-3">
-                                           <div class="tab-pane fade show active" id="cms-home" role="tabpanel" aria-labelledby="home-tab">
+                                           <div class="tab-pane fade show active" id="cms-home" role="<?= $cmsIsTech?'tabpanel':'region' ?>" <?= $cmsIsTech?'aria-labelledby="home-tab"':'aria-label="Website tasks"' ?>>
                                                <h2>Manage your website</h2>
                                                <p>Choose a task to get started.</p>
                                                <div class="dashboard-actions">
@@ -93,11 +100,14 @@ include('setting/main-top-files.php');
                                                    <a class="dashboard-action" href="simple-blogs.php"><i class="fa fa-newspaper" aria-hidden="true"></i> Blogs</a>
                                                    <a class="dashboard-action" href="simple-announcements.php"><i class="fa fa-bullhorn" aria-hidden="true"></i> Announcements</a>
                                                    <a class="dashboard-action" href="simple-mixes.php"><i class="fa fa-headphones" aria-hidden="true"></i> Mixes</a>
+                                                   <?php if ($cmsCanSettings): ?>
                                                    <button class="dashboard-action" type="button" id="open-menu-confirm" aria-haspopup="dialog" aria-controls="menu-confirm"><i class="fa fa-list" aria-hidden="true"></i> Menu</button>
                                                    <a class="dashboard-action" href="simple-design.php"><i class="fa fa-images" aria-hidden="true"></i> Global Design</a>
                                                    <a class="dashboard-action" href="simple-settings.php"><i class="fa fa-gear" aria-hidden="true"></i> Settings</a>
+                                                   <?php endif; ?>
                                                </div>
                                            </div>
+                                           <?php if ($cmsIsTech): ?>
                                            <div class="tab-pane fade" id="profile" role="tabpanel" aria-labelledby="welcome-tab">
                                                <h2 class="hthin">Welcome to your Web Site Management</h2>
                                                <p></p>
@@ -181,6 +191,7 @@ include('setting/main-top-files.php');
                                                    });
                                                </script>
                                            </div>
+                                           <?php endif; ?>
                                        </div>
                                    </div>
                                </div>
@@ -191,16 +202,19 @@ include('setting/main-top-files.php');
             </div>
          </section>
       </section>
+      <?php if ($cmsCanSettings): ?>
       <dialog id="menu-confirm" aria-labelledby="menu-confirm-title" aria-describedby="menu-confirm-description">
           <h2 id="menu-confirm-title">Open menu management?</h2>
           <p id="menu-confirm-description">The menu controls how people find their way around the website. Are you sure you want to continue?</p>
           <div class="menu-confirm-actions"><button type="button" id="menu-confirm-no" autofocus>No</button><a href="simple-menu.php">Yes, open menu</a></div>
       </dialog>
+      <?php endif; ?>
       <?php include("include/footer-code.php"); ?>
       <script src="js/menu-confirm.js"></script>
       <script>
           (function () {
               var toggle = document.querySelector('.dashboard-menu-toggle');
+              if (!toggle) return;
               function updateMenuButton() {
                   var collapsed = window.matchMedia('(min-width: 769px)').matches
                       ? document.body.classList.contains('is-sidebar-nav-open')
@@ -217,12 +231,14 @@ include('setting/main-top-files.php');
 
 <?php
 
+if ($cmsIsTech) {
 $section = fetchUniqueSections();
 $allCountsDataBySection = [];
 $countsDataJson = json_encode($allCountsDataBySection);
 
 if ($countsDataJson === false) {
     $countsDataJson = '[]';
+}
 }
 ?>
 

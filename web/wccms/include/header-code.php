@@ -66,3 +66,7 @@ if ($cmsScrollControls): ?>
 <?php endif; ?>
 
 <?php include __DIR__ . '/../../includes/password-controls.php'; ?>
+
+<?php if (!CmsAccess::isTech($user ?? null)): ?>
+<style>#main-content { margin-left:0 !important; }</style>
+<?php endif; ?>

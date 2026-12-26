@@ -2,10 +2,12 @@
 <!-- START header -->
 <?php
 $user_role = $USER->getUserRole();
+$cmsIsTech = CmsAccess::isTech($user);
 
 ?>
 <header class="header white-bg">
 
+    <?php if ($cmsIsTech): ?>
     <?php if (!empty($simpleDashboard)) { ?>
     <button type="button" class="sidebar-toggle-box dashboard-menu-toggle" aria-controls="sidebar" aria-expanded="false">
         <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr-only">Show menu</span>
@@ -15,6 +17,7 @@ $user_role = $USER->getUserRole();
         <i class="fa fa-bars"></i>
     </div>
     <?php } ?>
+    <?php endif; ?>
     <a href="dashboard.php?home=1" class="admin-home-button" aria-label="Home" title="Dashboard home">
         <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7M5 9v12h5v-7h4v7h5V9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>

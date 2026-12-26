@@ -2,6 +2,8 @@
 
 Dashboard Settings opens the Global tab at `simple-settings.php`. Dashboard Global Design opens `simple-design.php`, with Header image and Background image tabs. Dashboard Menu opens a confirmation dialog with No focused by default; Yes opens the dedicated `simple-menu.php` screen. The former Settings Menu URL redirects there.
 
+User and Admin accounts see only the new CMS. Legacy menus, Welcome/Stats and old PHP tools are restricted to Tech; see [CMS-ACCESS.md](CMS-ACCESS.md).
+
 Pages → New page creates an unpublished page using the standard stacked container (layout 48). Page settings edits the name, unique address, browser title, description and publication status. Content is managed through the existing section editor. Placement in the menu is optional and managed exclusively through the separate Menu screen; Pages has no menu editing shortcuts.
 
 The Menu list edits existing rows in the `menu` table. Items show their level and website order and use the same Edit, Move up, Move down and publication controls as page sections. New/Edit opens a separate form within that screen; ordering uses list buttons. Top-level groups and their children move together. Child moves stay within their own parent, with boundary buttons disabled. Publication changes only the selected menu item. Page dropdowns can contain one level of page links. Automatic Blog/Mix/Video dropdowns retain their existing behavior. Hidden links remain available for editing; unpublished target pages are excluded from public navigation. Saving or ordering a menu uses a revision of the entire menu to reject stale forms.

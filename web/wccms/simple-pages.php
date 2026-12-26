@@ -143,6 +143,6 @@ if ($page) {
 </section></section>
 <?php include 'include/footer-code.php'; ?>
 <script>
-(function(){var toggle=document.querySelector('.dashboard-menu-toggle');function update(){var collapsed=window.matchMedia('(min-width: 769px)').matches ? document.body.classList.contains('is-sidebar-nav-open') : !document.body.classList.contains('is-sidebar-nav-open');toggle.setAttribute('aria-expanded',String(!collapsed));toggle.querySelector('span').textContent=collapsed?'Show menu':'Hide menu';}toggle.addEventListener('click',update);window.addEventListener('resize',update);update();})();
+(function(){var toggle=document.querySelector('.dashboard-menu-toggle');if(!toggle)return;function update(){var collapsed=window.matchMedia('(min-width: 769px)').matches ? document.body.classList.contains('is-sidebar-nav-open') : !document.body.classList.contains('is-sidebar-nav-open');toggle.setAttribute('aria-expanded',String(!collapsed));toggle.querySelector('span').textContent=collapsed?'Show menu':'Hide menu';}toggle.addEventListener('click',update);window.addEventListener('resize',update);update();})();
 </script>
 </section></body></html>

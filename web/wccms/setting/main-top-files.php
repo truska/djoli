@@ -44,6 +44,12 @@ if (!isset($_SESSION["useremail"])) {
 } else {
    $USER = new CMSUser($_SESSION['useremail']);
    $user = $USER->getUser();
+   if (!$user || !empty($user['archived'])) {
+      CmsRememberLogin::forget();
+      unset($_SESSION['useremail'], $_SESSION['user']);
+      header('Location: /wccms/index.php', true, 303);
+      exit;
+   }
 }
 
 if (!isset($userid) && isset($_SESSION['userid'])) {

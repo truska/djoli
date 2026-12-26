@@ -34,6 +34,9 @@ RewriteCond %{HTTPS} off
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301,NE]
 
 
+# Let CMS access rules handle old PHP endpoints and path-info requests.
+RewriteRule ^wccms/ - [L]
+
 # Legacy videos are now blog posts; keep old links useful.
 RewriteRule ^my-videos(?:/.*)?$ /blog-index [R=302,L,NE]
 
