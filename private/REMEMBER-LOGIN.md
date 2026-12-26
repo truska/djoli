@@ -10,7 +10,9 @@ and absolute expiry. HTTPS is required. Returning to the CMS restores a normal
 PHP session without extending the seven-day deadline. Existing remembered
 sessions are also checked against the token and current account on each request.
 
-Logout deletes this browser's token and session. Password changes, account
+Logout deletes this browser's token and session. It uses a direct HTTP redirect
+to the login page, works without the regular CMS page loader, and clears browser
+cookies and the session even if database access or audit logging fails. Password changes, account
 archiving or deletion invalidate remembered logins. Other devices remain logged
 in when one browser logs out. The password itself is never stored in the cookie.
 
