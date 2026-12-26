@@ -52,3 +52,14 @@ has CREATE permission, or can be installed using the included CLI setup script.
 For one-time email sign-in and the shared authentication screens, see
 `private/EMAIL-SIGN-IN.md`. Email uses the existing PHP mail setup; the new token
 table can be created automatically or through the included CLI setup script.
+
+## Admin dashboard access
+
+Before serving this release, run `php private/setup/20261226-dashboard-access.php`
+with the live database configuration. This creates the role-permission table
+without changing existing accounts or content. Missing permission rows preserve
+existing feature access; Admin functions remain restricted to Admin and Tech.
+
+Ensure the live PHP service can read deployed application files, including
+`web/wccms/simple-admin.php`. Git does not preserve filesystem ACLs. The Admin
+link appears after Settings at the end of the dashboard task menu.

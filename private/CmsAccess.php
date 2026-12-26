@@ -7,11 +7,27 @@ final class CmsAccess
         return ['index.php','reset.php','2fa.php','login-link.php','logout.php','dashboard.php','image-upload.php',
             'simple-pages.php','simple-page.php','simple-section.php','simple-blogs.php','simple-blog.php',
             'simple-mixes.php','simple-mix.php','simple-announcements.php','simple-menu.php','simple-settings.php',
-            'simple-design.php','simple-archive.php'];
+            'simple-design.php','simple-archive.php','simple-admin.php'];
     }
     public static function isTech(?array $account): bool
     {
         return $account && empty($account['archived']) && ($account['userrole'] ?? '')==='Tech';
+    }
+    public static function isAdmin(?array $account): bool
+    {
+        return $account && empty($account['archived']) && in_array($account['userrole'] ?? '', ['Admin','Tech'], true);
+    }
+    public static function features(): array
+    {
+        return ['pages'=>'Pages','blogs'=>'Blogs','announcements'=>'Announcements','mixes'=>'Mixes','menu'=>'Menu','design'=>'Global Design','settings'=>'Settings','users'=>'Admin: Users','permissions'=>'Admin: Menu access'];
+    }
+    public static function allowed(PDO $db, ?array $account, string $feature): bool
+    {
+        if (!$account || !empty($account['archived'])) return false;
+        if (in_array($feature,['admin','users','permissions'],true) && !self::isAdmin($account)) return false;
+        if (self::isTech($account) || $feature==='admin') return true;
+        $value=DB::run($db,'SELECT allowed FROM cms_dashboard_access WHERE role_name=? AND feature=?',[$account['userrole'],$feature])->fetchColumn();
+        return $value===false || (bool)$value;
     }
     public static function requiresTech(string $script): bool
     {

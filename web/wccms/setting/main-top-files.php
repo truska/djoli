@@ -55,3 +55,15 @@ if (!isset($_SESSION["useremail"])) {
 if (!isset($userid) && isset($_SESSION['userid'])) {
    $userid = $_SESSION['userid'];
 }
+if (isset($user)) {
+   $route=basename($_SERVER['SCRIPT_NAME'] ?? '');
+   $feature=match($route) {
+      'simple-pages.php','simple-page.php','simple-section.php'=>'pages',
+      'simple-blogs.php','simple-blog.php'=>'blogs',
+      'simple-mixes.php','simple-mix.php'=>'mixes',
+      'simple-announcements.php'=>'announcements',
+      'simple-menu.php'=>'menu','simple-design.php'=>'design','simple-settings.php'=>'settings',
+      'simple-admin.php'=>'admin',default=>null
+   };
+   if ($feature && !CmsAccess::allowed($conn,$user,$feature)) { http_response_code(403); exit('You do not have permission to access this function.'); }
+}

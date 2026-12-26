@@ -96,15 +96,16 @@ $cmsCanSettings=structureAccess($USER->getUserRole() ?? [],2,'recordPreferences.
                                                <h2>Manage your website</h2>
                                                <p>Choose a task to get started.</p>
                                                <div class="dashboard-actions">
-                                                   <a class="dashboard-action" href="simple-pages.php"><i class="fa fa-file-lines" aria-hidden="true"></i> Pages</a>
-                                                   <a class="dashboard-action" href="simple-blogs.php"><i class="fa fa-newspaper" aria-hidden="true"></i> Blogs</a>
-                                                   <a class="dashboard-action" href="simple-announcements.php"><i class="fa fa-bullhorn" aria-hidden="true"></i> Announcements</a>
-                                                   <a class="dashboard-action" href="simple-mixes.php"><i class="fa fa-headphones" aria-hidden="true"></i> Mixes</a>
+<?php if(CmsAccess::allowed($conn,$user,'pages')): ?>                                                   <a class="dashboard-action" href="simple-pages.php"><i class="fa fa-file-lines" aria-hidden="true"></i> Pages</a><?php endif; ?>
+<?php if(CmsAccess::allowed($conn,$user,'blogs')): ?>                                                   <a class="dashboard-action" href="simple-blogs.php"><i class="fa fa-newspaper" aria-hidden="true"></i> Blogs</a><?php endif; ?>
+<?php if(CmsAccess::allowed($conn,$user,'announcements')): ?>                                                   <a class="dashboard-action" href="simple-announcements.php"><i class="fa fa-bullhorn" aria-hidden="true"></i> Announcements</a><?php endif; ?>
+<?php if(CmsAccess::allowed($conn,$user,'mixes')): ?>                                                   <a class="dashboard-action" href="simple-mixes.php"><i class="fa fa-headphones" aria-hidden="true"></i> Mixes</a><?php endif; ?>
                                                    <?php if ($cmsCanSettings): ?>
-                                                   <button class="dashboard-action" type="button" id="open-menu-confirm" aria-haspopup="dialog" aria-controls="menu-confirm"><i class="fa fa-list" aria-hidden="true"></i> Menu</button>
-                                                   <a class="dashboard-action" href="simple-design.php"><i class="fa fa-images" aria-hidden="true"></i> Global Design</a>
-                                                   <a class="dashboard-action" href="simple-settings.php"><i class="fa fa-gear" aria-hidden="true"></i> Settings</a>
+                                                   <?php if(CmsAccess::allowed($conn,$user,'menu')): ?><button class="dashboard-action" type="button" id="open-menu-confirm" aria-haspopup="dialog" aria-controls="menu-confirm"><i class="fa fa-list" aria-hidden="true"></i> Menu</button><?php endif; ?>
+<?php if(CmsAccess::allowed($conn,$user,'design')): ?>                                                   <a class="dashboard-action" href="simple-design.php"><i class="fa fa-images" aria-hidden="true"></i> Global Design</a><?php endif; ?>
+<?php if(CmsAccess::allowed($conn,$user,'settings')): ?>                                                   <a class="dashboard-action" href="simple-settings.php"><i class="fa fa-gear" aria-hidden="true"></i> Settings</a><?php endif; ?>
                                                    <?php endif; ?>
+                                                   <?php if(CmsAccess::isAdmin($user)): ?><a class="dashboard-action" href="simple-admin.php"><i class="fa fa-user-shield" aria-hidden="true"></i> Admin</a><?php endif; ?>
                                                </div>
                                            </div>
                                            <?php if ($cmsIsTech): ?>

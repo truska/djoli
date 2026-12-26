@@ -1,7 +1,7 @@
 RewriteEngine On
 
 # The new CMS keeps its existing entry points and permission checks.
-RewriteRule ^(?:index|reset|2fa|login-link|logout|dashboard|image-upload|simple-pages|simple-page|simple-section|simple-blogs|simple-blog|simple-mixes|simple-mix|simple-announcements|simple-menu|simple-settings|simple-design|simple-archive)\.php$ - [END]
+RewriteRule ^(?:index|reset|2fa|login-link|logout|dashboard|image-upload|simple-pages|simple-page|simple-section|simple-blogs|simple-blog|simple-mixes|simple-mix|simple-announcements|simple-menu|simple-settings|simple-design|simple-archive|simple-admin)\.php$ - [END]
 RewriteRule ^tech-access\.php$ - [END]
 
 # Gate every other PHP endpoint, including legacy scripts and nested tools.
