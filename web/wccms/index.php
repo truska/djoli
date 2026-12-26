@@ -1,4 +1,5 @@
 <?php
+ob_start();
 // Turn off error reporting
 ini_set('display_errors', 0);
 ini_set('display_startup_errors', 0);
@@ -8,6 +9,11 @@ error_reporting(E_ALL);
 $toast = [];
 $pageType = '' ; // Used to prevent controller/formField.php from Loading on Preference editing page(s)
 require_once (__DIR__ . '/setting/main-top-files.php');
+
+if (isset($_SESSION['useremail']) && $_SERVER['REQUEST_METHOD'] === 'GET') {
+   header('Location: ' . $BASE_URL . '/wccms/dashboard.php');
+   exit;
+}
 
 if (isset($_POST['submitReset'])) { // Reset password
    $toast = [];
@@ -58,6 +64,7 @@ if (isset($_POST['submitReset'])) { // Reset password
 }
 
 if (isset($_POST["sbt"])) {
+   unset($_SESSION['cms_login_pending']);
    $username = trim(DB::escape(DB::connection(), $_POST["username"]));
    $password = trim(DB::escape(DB::connection(), $_POST["password"]));
    $passwordhash = md5($password);
@@ -73,7 +80,7 @@ if (isset($_POST["sbt"])) {
       
      // $username1 = $_SESSION["useremail"] ;
    
-      if ($isOk) { // Check if the user and password are correct
+      if ($isOk && empty($user->getUser()['archived'])) { // Check credentials and account status
 
       $logtable = "cms_adminlogin";
       $action = "LogIn" ;
@@ -84,6 +91,12 @@ if (isset($_POST["sbt"])) {
 
       if($prefs['pref2fa'] === 'Yes') { // check if 2FA enabled
          $notes = "User LOGGED IN with 2FA" ;
+         session_regenerate_id(true);
+         $account = $user->getUser();
+         $_SESSION['cms_login_pending'] = [
+            'username' => $account['username'], 'remember' => isset($_POST['stay_logged_in']),
+            'expires' => time() + 600,
+         ];
       
          // Proceed with the login with 2FA
          $save2fa = $user->save2fa($to, $code); // Save 2FA code to the database
@@ -118,13 +131,12 @@ if (isset($_POST["sbt"])) {
          $recordnumber = $resuser["id"];
          $full = "$fname $lname";
 
-         $_SESSION["useremail"] = $username;
-         $_SESSION["user"] = $full;
+         $rememberOk = CmsRememberLogin::completeLogin($resuser, isset($_POST['stay_logged_in']));
 
          saveLogV2($username, $action, $sqlquery, $logtable, 'SUCCESS', $notes, $recordnumber);
 
          $toast[] = array(
-               "message" => "Login successful [No 2FA], you will be redirected to the dashboard in a few seconds",
+               "message" => $rememberOk ? "Login successful. Taking you to the dashboard." : "Login successful. Seven-day login could not be enabled; please contact your administrator.",
                "type" => "success",
                "redirect" => "$BASE_URL/wccms/dashboard.php" // Redirect to the dashboard or desired page
          );
@@ -170,6 +182,10 @@ if (isset($_POST["sbt"])) {
    <link href="css/style.css" rel="stylesheet">
    <link href="css/style-responsive.css" rel="stylesheet" />
    <style>
+      .stay-logged-in { display:flex; align-items:center; gap:12px; min-height:56px; margin:12px 0 4px; padding:10px; color:#263442; font-size:18px; cursor:pointer; }
+      .stay-logged-in input { flex:0 0 24px; width:24px; height:24px; margin:0; }
+      .stay-logged-in:focus-within { outline:3px solid #174ea6; outline-offset:2px; }
+      #stay-logged-in-help { color:#555; font-size:14px; margin-bottom:20px; }
       #forgotPassword {
          border-radius: 10px;
          padding: 2rem;
@@ -188,9 +204,14 @@ if (isset($_POST["sbt"])) {
       <form class="form-signin" method="post">
          <h2 class="form-signin-heading">sign in now</h2>
          <div class="login-wrap">
-            <input type="text" class="form-control" name="username" placeholder="User ID" autofocus>
-            <input type="password" class="form-control" name="password" placeholder="Password">
+            <input type="text" class="form-control" name="username" placeholder="User ID" autocomplete="username" aria-label="User ID" autofocus>
+            <input type="password" class="form-control" name="password" placeholder="Password" autocomplete="current-password" aria-label="Password">
 
+            <label class="stay-logged-in" for="stay-logged-in">
+               <input type="checkbox" id="stay-logged-in" name="stay_logged_in" value="1" aria-describedby="stay-logged-in-help">
+               <span>Stay logged in for 7 days</span>
+            </label>
+            <p id="stay-logged-in-help">Use this on your own device. Logging out ends it.</p>
             <button class="btn btn-lg btn-login btn-block" type="submit" name="sbt">Sign in</button>
             <p style="font-size:12px; color:#555555;">Forgotten Password? <span
                   style="cursor: pointer; font-weight: bold;"

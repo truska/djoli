@@ -1,13 +1,15 @@
 <?php
+ob_start();
+$toast = [];
 $pageType = '' ; // Used to prevent controller/formField.php from Loading on Preference editing page(s)
 require_once (__DIR__ . '/setting/main-top-files.php');
 
-if (!isset($_GET['u'])) {
-   $toast[] = array(
-      "message" => "No user information",
-      "type" => "error",
-      "redirect" => $baseURL."/wccms",
-   );
+$pendingLogin = $_SESSION['cms_login_pending'] ?? null;
+if (!$pendingLogin || $pendingLogin['expires'] <= time()
+    || !hash_equals($pendingLogin['username'], (string) ($_GET['u'] ?? ''))) {
+   unset($_SESSION['cms_login_pending']);
+   header('Location: ' . $BASE_URL . '/wccms/index.php');
+   exit;
 }
 
 if (isset($_POST['submit2fa'])) {
@@ -16,19 +18,19 @@ if (isset($_POST['submit2fa'])) {
 
    $user = new CMSUser($username);
    $check2fa = $user->check2fa($username, $code);
+   $recordnumber = (int) ($user->getUser()['id'] ?? 0);
 
    $logtable = "N/A";
    $action = "2fa CHECK" ;
    $sqlquery = "N/A";
    $notes = "User 2FA Checked" ;
 
-   if ($check2fa['status'] == 200) {
+   if ($check2fa['status'] == 200 && $user->getUser() && empty($user->getUser()['archived'])) {
       $resuser = $user->getUser();
       $fname = $resuser["firstname"];
       $lname = $resuser["surname"];
       $full = "$fname $lname";
-      $_SESSION["useremail"] = $username;
-      $_SESSION["user"] = $full;
+      $rememberOk = CmsRememberLogin::completeLogin($resuser, $pendingLogin['remember']);
 
       saveLogV2($username, $action, $sqlquery, $logtable, 'SUCCESS', $notes, $recordnumber);
 
@@ -36,7 +38,7 @@ if (isset($_POST['submit2fa'])) {
       $user->delete2fa($username);
 
       $toast[] = array(
-         "message" => $check2fa['msg'],
+         "message" => $rememberOk ? $check2fa['msg'] : 'Login successful. Seven-day login could not be enabled; please contact your administrator.',
          "type" => "success",
          "redirect" => "$BASE_URL/wccms/dashboard.php",
       );
@@ -81,7 +83,7 @@ if (isset($_POST['submit2fa'])) {
 <body class="login-body">
 <?php renderDevelopmentBanner(); ?>
    <div class="container">
-      <form class="form-signin" method="post" action="<?php echo $_SERVER['PHP_SELF']; ?>?u=<?= $_GET['u']; ?>">
+      <form class="form-signin" method="post" action="<?php echo $_SERVER['PHP_SELF']; ?>?u=<?= htmlspecialchars($pendingLogin['username'], ENT_QUOTES, 'UTF-8'); ?>">
          <h2 class="form-signin-heading">2FA verification</h2>
          <div class="login-wrap">
             <div class="form-group">

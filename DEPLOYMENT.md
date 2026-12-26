@@ -19,6 +19,7 @@ ignore rules are omitted so required images and bundled editor files are include
 4. Deploy the application without overwriting server-managed files.
 5. Provision private/database-config.php and private/master-database-config.php
    separately with live values for host, database, charset, username and password.
+   The master configuration is only required for the CMS Database Admin tooling.
    Restrict access while allowing the live PHP account to read them.
 6. Decide whether to use development content or retain existing live content.
    Git does not transfer CMS content. Test database imports against a staging
@@ -40,5 +41,10 @@ application release and its corresponding database backup for rollback.
 
 ## Status
 
-Prepared locally only. No push or live deployment has been performed. The live
-host, account, site directory and database/media transfer plan need confirmation.
+The initial application commit was pushed to `main`; the site owner handles live
+installation and pulls. Database content, credentials and uploaded media are
+provisioned separately.
+
+For the optional seven-day CMS login, see `private/REMEMBER-LOGIN.md`. Its token
+table is created automatically on first use when the application database account
+has CREATE permission, or can be installed using the included CLI setup script.
