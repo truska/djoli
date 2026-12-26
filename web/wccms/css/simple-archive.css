@@ -8,3 +8,31 @@
 .cms-archive-dialog-actions {display:flex;flex-wrap:wrap;gap:16px;margin-top:24px;}
 #cms-archive-dialog button {min-height:56px;padding:12px 22px;border:2px solid #315b78;border-radius:7px;background:#fff;color:#173f5a;font-size:18px;font-weight:600;cursor:pointer;}
 #cms-archive-dialog #cms-archive-confirm {background:#b42323;border-color:#b42323;color:#fff;}
+/* Keep the existing 44px slot so cards do not change size when the icon moves. */
+.simple-pages .section-actions { position:relative; }
+.simple-pages .section-edit-actions > .cms-archive-form {
+    position:static;
+    display:inline-flex;
+    flex:0 0 44px;
+    width:44px;
+    height:44px;
+    align-self:center;
+}
+.simple-pages .section-edit-actions > .cms-archive-form .cms-archive-button {
+    position:absolute;
+    right:0;
+    bottom:0;
+}
+.simple-pages .simple-toolbar > .cms-archive-form { margin-left:auto; }
+/* Wide mix rows already have a separate actions column: use its upper corner. */
+@media(min-width:1101px) {
+    .simple-pages.mix-list .section-card { position:relative; }
+    .simple-pages.mix-list .section-actions { position:static; }
+    .simple-pages.mix-list .section-edit-actions > .cms-archive-form .cms-archive-button {
+        top:10px;
+        right:16px;
+        bottom:auto;
+    }
+}
+/* Announcement cards place their action row directly inside the card. */
+.simple-pages .section-card > .section-edit-actions { position:relative; }

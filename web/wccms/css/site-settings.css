@@ -41,3 +41,4 @@
 @media(max-width:767px) { .settings-image-card { grid-template-columns:minmax(0,1fr); padding:18px; } }
 .settings-form label { min-width:0; }
 .settings-form input:not([type=hidden]), .settings-form select, .settings-form textarea { box-sizing:border-box; min-width:0; }
+.settings-image-actions > form[data-remove-image] { margin-left:auto; }

@@ -32,3 +32,4 @@ button.dashboard-menu-toggle { margin-top: 8px; margin-right: 15px; padding: 14p
 .section-spacing-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
 .section-spacing-fields label { margin-top:0; }
 @media(max-width:575px) { .section-spacing-fields { grid-template-columns:minmax(0,1fr); } }
+.section-image-actions > button:last-child { margin-left:auto; }
