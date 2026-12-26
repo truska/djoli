@@ -182,10 +182,10 @@ if (isset($_POST["sbt"])) {
    <link href="css/style.css" rel="stylesheet">
    <link href="css/style-responsive.css" rel="stylesheet" />
    <style>
-      .stay-logged-in { display:flex; align-items:center; gap:12px; min-height:56px; margin:12px 0 4px; padding:10px; color:#263442; font-size:18px; cursor:pointer; }
-      .stay-logged-in input { flex:0 0 24px; width:24px; height:24px; margin:0; }
+      .stay-logged-in { display:flex; align-items:center; gap:8px; min-height:32px; margin:4px 0; padding:0; color:#263442; font-size:14px; cursor:pointer; }
+      .stay-logged-in input { flex:0 0 18px; width:18px; height:18px; margin:0; }
       .stay-logged-in:focus-within { outline:3px solid #174ea6; outline-offset:2px; }
-      #stay-logged-in-help { color:#555; font-size:14px; margin-bottom:20px; }
+      #stay-logged-in-help { color:#555; font-size:12px; margin-bottom:12px; }
       #forgotPassword {
          border-radius: 10px;
          padding: 2rem;
@@ -195,6 +195,7 @@ if (isset($_POST["sbt"])) {
    <script src="/wccms/js/Toast.js"></script>
 <?php require_once __DIR__ . '/../../private/DevelopmentBanner.php'; renderDevelopmentBannerHead(); ?>
 <?php include __DIR__ . '/../includes/password-controls.php'; ?>
+<script src="/wccms/js/login-options.js?v=<?= filemtime(__DIR__ . '/js/login-options.js') ?>" defer></script>
 </head>
 
 <body class="login-body">
@@ -208,11 +209,13 @@ if (isset($_POST["sbt"])) {
             <input type="text" class="form-control" name="username" placeholder="User ID" autocomplete="username" aria-label="User ID" autofocus>
             <input type="password" class="form-control" name="password" placeholder="Password" autocomplete="current-password" aria-label="Password">
 
+            <div class="remember-login-option">
             <label class="stay-logged-in" for="stay-logged-in">
                <input type="checkbox" id="stay-logged-in" name="stay_logged_in" value="1" aria-describedby="stay-logged-in-help">
                <span>Stay logged in for 7 days</span>
             </label>
             <p id="stay-logged-in-help">Use this on your own device. Logging out ends it.</p>
+            </div>
             <button class="btn btn-lg btn-login btn-block" type="submit" name="sbt">Sign in</button>
             <p style="font-size:12px; color:#555555;">Forgotten Password? <span
                   style="cursor: pointer; font-weight: bold;"

@@ -1,7 +1,9 @@
 # Seven-day CMS login
 
-The login form offers an unchecked “Stay logged in for 7 days” option. It applies
-to the current browser only. Password authentication and any enabled two-factor
+The login form offers a compact, unchecked “Stay logged in for 7 days” option.
+It appears once a username is entered or filled by the browser; clearing the
+username hides and unchecks it. This visibility rule does not validate accounts.
+The remembered login applies to the current browser only. Password authentication and any enabled two-factor
 verification must complete before a remembered login is issued.
 
 A random token is stored in a Secure, HttpOnly, SameSite=Lax cookie restricted to
