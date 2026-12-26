@@ -182,6 +182,7 @@ if (isset($_POST["sbt"])) {
    <link href="css/style.css" rel="stylesheet">
    <link href="css/style-responsive.css" rel="stylesheet" />
    <style>
+      .form-signin input[name="username"], .form-signin input[name="password"] { font-size:18px; line-height:1.4; }
       .stay-logged-in { display:flex; align-items:center; gap:8px; min-height:32px; margin:4px 0; padding:0; color:#263442; font-size:14px; cursor:pointer; }
       .stay-logged-in input { flex:0 0 18px; width:18px; height:18px; margin:0; }
       .stay-logged-in:focus-within { outline:3px solid #174ea6; outline-offset:2px; }
