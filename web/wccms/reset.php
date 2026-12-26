@@ -1,5 +1,7 @@
-<!-- START reset -->
 <?php
+ob_start();
+$toast = [];
+$pageType = '';
 include('setting/main-top-files.php'); 
 
 if (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on')
@@ -17,20 +19,15 @@ $proarray = explode("?", $link);
 $resetCode = end($proarray);
 
 $query = "SELECT * FROM `recoverpassword` 
-WHERE `emailcode` LIKE '$resetCode'";
-$result = (DB::query($query))->fetch(PDO::FETCH_ASSOC);
+WHERE `emailcode` = ?";
+$result = DB::query($query, [$resetCode])->fetch(PDO::FETCH_ASSOC);
 
-if (count($result) > 0) {
+$validReset = $result !== false;
+if ($validReset) {
    $email = $result["email"];
-} else {
-   $toast[] = array(
-      "message" => "Invalid reset code",
-      "type" => "error",
-      "redirect" => "$BASE_URL/wccms",
-   );
 }
 
-if (isset($_POST['repwdSubmit'])) {
+if ($validReset && isset($_POST['repwdSubmit'])) {
    $toast = [];
    $password = securityCheck($_POST['password']);
    $rePassword = securityCheck($_POST['repassword']);
@@ -97,35 +94,40 @@ if (isset($_POST['repwdSubmit'])) {
    <link href="css/style.css" rel="stylesheet">
    <link href="css/style-responsive.css" rel="stylesheet" />
    <script></script>
-   <style>
-      #forgotPassword {
-         border-radius: 10px;
-         padding: 2rem;
 
-      }
-   </style>
    <script src="/wccms/js/Toast.js"></script>
 <?php require_once __DIR__ . '/../../private/DevelopmentBanner.php'; renderDevelopmentBannerHead(); ?>
 <?php include __DIR__ . '/../includes/password-controls.php'; ?>
+<link rel="stylesheet" href="/wccms/css/auth.css?v=<?= filemtime(__DIR__ . '/css/auth.css') ?>">
 </head>
 
-<body class="login-body">
+<body class="login-body cms-auth-page">
 <?php renderDevelopmentBanner(); ?>
 
    <div class="container">
 
+      <?php if ($validReset): ?>
       <form autocomplete="off" class="form-signin validate-form" method="post" onsubmit="return validateForm()">
-         <h2 class="form-signin-heading">New password</h2>
+         <h2 class="form-signin-heading">Choose a new password</h2>
          <div class="login-wrap">
-            <p><?php echo $email; ?></p>
-            <label for="password1">Write the new password:</label>
+            <p class="auth-intro">Enter and confirm your new password below.</p>
+            <label class="auth-field-label" for="password1">New password</label>
             <input type="password" autocomplete="new-password" class="form-control" name="password" placeholder="Secure password" id="password1" autofocus>
-            <label for="repassword">Repeat the password:</label>
+            <label class="auth-field-label" for="repassword">Confirm new password</label>
             <input type="password" autocomplete="new-password" class="form-control" name="repassword" placeholder="Repeat the password" id="repassword">
 
             <button class="btn btn-lg btn-login btn-block" type="submit" name="repwdSubmit">Reset password</button>
          </div>
       </form>
+      <?php else: ?>
+      <div class="form-signin">
+         <h2 class="form-signin-heading">Password reset</h2>
+         <div class="login-wrap">
+            <div class="auth-notice" role="status">This reset link is invalid or has already been used. Please request a new one.</div>
+            <a class="auth-primary-button" href="/wccms/index.php">Back to sign in</a>
+         </div>
+      </div>
+      <?php endif; ?>
    </div>
 
    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>

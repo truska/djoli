@@ -1,0 +1,31 @@
+.cms-auth-page { color:#263442; }
+.cms-auth-page .form-signin { box-sizing:border-box; width:100%; max-width:420px; border:1px solid #d5dde4; box-shadow:0 6px 24px #263e5012; overflow:hidden; }
+.cms-auth-page .form-signin h2.form-signin-heading { padding:24px; background:#edf2f5; color:#263e50; font-size:24px; font-weight:600; text-transform:none; }
+.cms-auth-page .login-wrap { padding:24px; }
+.cms-auth-page .form-signin .form-control { width:100%; font-size:18px; line-height:1.4; padding-top:10px; padding-bottom:10px; padding-left:12px; }
+.cms-auth-page .form-signin .password-visibility-field input { padding-right:44px; }
+.cms-auth-page .auth-field-label { display:block; margin:0 0 6px; font-size:14px; font-weight:600; }
+.cms-auth-page .form-signin .btn-login,
+.cms-auth-page .auth-primary-button { box-sizing:border-box; display:block; width:100%; min-height:48px; padding:12px 16px; border:1px solid #34566e; border-radius:6px; background:#34566e; color:#fff; font-size:18px; font-weight:600; text-transform:none; box-shadow:none; margin-bottom:0; text-align:center; text-decoration:none; cursor:pointer; }
+.cms-auth-page .form-signin .btn-login:hover,
+.cms-auth-page .auth-primary-button:hover { background:#29465b; color:#fff; }
+.auth-secondary-actions { display:flex; gap:10px; margin-top:12px; }
+.cms-auth-page .auth-secondary-button { flex:1 1 0; min-width:0; min-height:44px; padding:9px 10px; border:1px solid #c6d1da; border-radius:6px; background:#f6f8fa; color:#415665; font:500 14px/1.4 Arial,sans-serif; text-align:center; text-decoration:none; cursor:pointer; }
+.cms-auth-page .auth-secondary-button:hover { background:#eaf0f4; color:#263e50; }
+.cms-auth-page button:focus-visible, .cms-auth-page a:focus-visible { outline:3px solid #174ea6; outline-offset:3px; }
+.cms-auth-page .auth-intro, .cms-auth-page .auth-help { text-align:left; font-weight:400; color:#5c6c78; font-size:14px; line-height:1.5; }
+.auth-intro { margin:0 0 20px; }
+.auth-help { margin:12px 0 0; }
+.auth-notice { padding:12px; margin-bottom:20px; border-left:3px solid #7b9eb6; border-radius:4px; background:#edf5fa; color:#263e50; font-size:14px; line-height:1.5; }
+.stay-logged-in { display:flex; align-items:center; gap:8px; min-height:32px; margin:4px 0; padding:0; color:#263442; font-size:14px; cursor:pointer; }
+.stay-logged-in input { flex:0 0 18px; width:18px; height:18px; margin:0; }
+.stay-logged-in:focus-within { outline:3px solid #174ea6; outline-offset:2px; }
+#stay-logged-in-help { text-align:left; color:#555; font-size:12px; margin-bottom:16px; }
+.auth-dialog { box-sizing:border-box; width:min(420px,calc(100% - 32px)); max-height:85vh; padding:24px; border:1px solid #c6d1da; border-radius:10px; color:#263442; }
+.auth-dialog::backdrop { background:#18263288; }
+.auth-dialog h3 { margin:0 0 12px; font-size:24px; }
+.auth-dialog .form-control { box-sizing:border-box; width:100%; height:auto; padding:10px 12px; font-size:18px; }
+.auth-dialog .auth-secondary-actions { margin-top:20px; }
+.cms-auth-page .auth-dialog .auth-primary-button { flex:1 1 0; width:auto; font-size:14px; }
+.auth-dialog .auth-secondary-button { flex:0 1 auto; }
+@media(max-width:420px) { .cms-auth-page .login-wrap { padding:20px; } }

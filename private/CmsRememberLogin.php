@@ -60,7 +60,7 @@ final class CmsRememberLogin
         unset($_COOKIE[self::COOKIE], $_SESSION['cms_remember_hash'], $_SESSION['cms_remember_until']);
     }
 
-    /** Call only after the password and any required second factor have passed. */
+    /** Call only after the chosen sign-in method and any required second factor have passed. */
     public static function completeLogin(array $user, bool $remember): bool
     {
         self::forget();

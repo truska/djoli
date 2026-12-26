@@ -78,19 +78,22 @@ if (isset($_POST['submit2fa'])) {
    <link href="css/style-responsive.css" rel="stylesheet" />
    <script src="/wccms/js/Toast.js"></script>
 <?php require_once __DIR__ . '/../../private/DevelopmentBanner.php'; renderDevelopmentBannerHead(); ?>
+<link rel="stylesheet" href="/wccms/css/auth.css?v=<?= filemtime(__DIR__ . '/css/auth.css') ?>">
 </head>
 
-<body class="login-body">
+<body class="login-body cms-auth-page">
 <?php renderDevelopmentBanner(); ?>
    <div class="container">
-      <form class="form-signin" method="post" action="<?php echo $_SERVER['PHP_SELF']; ?>?u=<?= htmlspecialchars($pendingLogin['username'], ENT_QUOTES, 'UTF-8'); ?>">
-         <h2 class="form-signin-heading">2FA verification</h2>
+      <form class="form-signin" method="post" action="<?php echo $_SERVER['PHP_SELF']; ?>?u=<?= htmlspecialchars(rawurlencode($pendingLogin['username']), ENT_QUOTES, 'UTF-8'); ?>">
+         <h2 class="form-signin-heading">Verify your sign-in</h2>
          <div class="login-wrap">
+            <p class="auth-intro">Enter the verification code sent to your email.</p>
+            <?php if (!empty($toast) && ($toast[0]['type'] ?? '') === 'error'): ?><div class="auth-notice" role="alert">That code was not accepted. Please try again.</div><?php endif; ?>
             <div class="form-group">
-               <label>2FA Code:</label>
-               <input type="text" class="form-control" name="2fa" placeholder="~~~~~~" autofocus="">
+               <label class="auth-field-label" for="verification-code">Verification code</label>
+               <input type="text" class="form-control" id="verification-code" name="2fa" placeholder="6-digit code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required autofocus>
             </div>
-            <button class="btn btn-primary" type="submit" name="submit2fa">Confirm</button>
+            <button class="auth-primary-button" type="submit" name="submit2fa">Confirm</button>
          </div>
       </form>
    </div>

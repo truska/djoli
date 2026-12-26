@@ -9,6 +9,20 @@ error_reporting(E_ALL);
 $toast = [];
 $pageType = '' ; // Used to prevent controller/formField.php from Loading on Preference editing page(s)
 require_once (__DIR__ . '/setting/main-top-files.php');
+require_once __DIR__ . '/../../private/CmsLoginLink.php';
+$emailLoginMessage = '';
+if (!isset($_SESSION['cms_login_csrf'])) $_SESSION['cms_login_csrf'] = bin2hex(random_bytes(32));
+if (isset($_POST['send_login_link'])) {
+   if (!is_string($_POST['login_csrf'] ?? null) || !hash_equals($_SESSION['cms_login_csrf'], $_POST['login_csrf'])) {
+      $emailLoginMessage = 'Please refresh the page and try again.';
+   } elseif (!is_string($_POST['username'] ?? null) || !filter_var(trim($_POST['username']), FILTER_VALIDATE_EMAIL)) {
+      $emailLoginMessage = 'Enter your account email above to request a sign-in link.';
+   } else {
+      CmsLoginLink::request($_POST['username'], $prefs, $BASE_URL, isset($_POST['stay_logged_in']));
+      $emailLoginMessage = CmsLoginLink::MESSAGE;
+   }
+}
+
 
 if (isset($_SESSION['useremail']) && $_SERVER['REQUEST_METHOD'] === 'GET') {
    header('Location: ' . $BASE_URL . '/wccms/dashboard.php');
@@ -108,7 +122,7 @@ if (isset($_POST["sbt"])) {
             $toast[] = array(
                "message" => "2FA code sent to your email",
                "type" => "success",
-               "redirect" => "$BASE_URL/wccms/2fa.php?u=$username"
+               "redirect" => $BASE_URL . "/wccms/2fa.php?u=" . rawurlencode($account['username'])
             );
          } 
          else 
@@ -181,34 +195,28 @@ if (isset($_POST["sbt"])) {
    <!-- Custom styles for this template -->
    <link href="css/style.css" rel="stylesheet">
    <link href="css/style-responsive.css" rel="stylesheet" />
-   <style>
-      .form-signin { width:100%; max-width:420px; }
-      .form-signin input[name="username"], .form-signin input[name="password"] { font-size:18px; line-height:1.4; }
-      .stay-logged-in { display:flex; align-items:center; gap:8px; min-height:32px; margin:4px 0; padding:0; color:#263442; font-size:14px; cursor:pointer; }
-      .stay-logged-in input { flex:0 0 18px; width:18px; height:18px; margin:0; }
-      .stay-logged-in:focus-within { outline:3px solid #174ea6; outline-offset:2px; }
-      #stay-logged-in-help { color:#555; font-size:12px; margin-bottom:12px; }
-      #forgotPassword {
-         border-radius: 10px;
-         padding: 2rem;
 
-      }
-   </style>
    <script src="/wccms/js/Toast.js"></script>
 <?php require_once __DIR__ . '/../../private/DevelopmentBanner.php'; renderDevelopmentBannerHead(); ?>
 <?php include __DIR__ . '/../includes/password-controls.php'; ?>
+<link rel="stylesheet" href="/wccms/css/auth.css?v=<?= filemtime(__DIR__ . '/css/auth.css') ?>">
 </head>
 
-<body class="login-body">
+<body class="login-body cms-auth-page">
 <?php renderDevelopmentBanner(); ?>
 
    <div class="container">
 
       <form class="form-signin" method="post">
-         <h2 class="form-signin-heading">sign in now</h2>
+         <h2 class="form-signin-heading">Sign in</h2>
          <div class="login-wrap">
-            <input type="text" class="form-control" name="username" placeholder="User ID" autocomplete="username" aria-label="User ID" autofocus>
-            <input type="password" class="form-control" name="password" placeholder="Password" autocomplete="current-password" aria-label="Password">
+            <p class="auth-intro">Use your password or ask for an email sign-in link.</p>
+            <?php if ($emailLoginMessage !== ''): ?><div class="auth-notice" role="status"><?= htmlspecialchars($emailLoginMessage, ENT_QUOTES, 'UTF-8') ?></div><?php endif; ?>
+            <input type="hidden" name="login_csrf" value="<?= htmlspecialchars($_SESSION['cms_login_csrf'], ENT_QUOTES, 'UTF-8') ?>">
+            <label class="auth-field-label" for="login-username">Email / User ID</label>
+            <input type="text" class="form-control" name="username" id="login-username" placeholder="User ID" autocomplete="username" aria-label="User ID" autofocus>
+            <label class="auth-field-label" for="login-password">Password</label>
+            <input type="password" class="form-control" name="password" id="login-password" placeholder="Password" autocomplete="current-password" aria-label="Password">
 
             <div class="remember-login-option"<?= isset($_SESSION['cms_remember_hash']) && (int) ($_SESSION['cms_remember_until'] ?? 0) > time() ? ' hidden' : '' ?>>
             <label class="stay-logged-in" for="stay-logged-in">
@@ -218,48 +226,25 @@ if (isset($_POST["sbt"])) {
             <p id="stay-logged-in-help">Use this on your own device. Logging out ends it.</p>
             </div>
             <button class="btn btn-lg btn-login btn-block" type="submit" name="sbt">Sign in</button>
-            <p style="font-size:12px; color:#555555;">Forgotten Password? <span
-                  style="cursor: pointer; font-weight: bold;"
-                  onclick="document.getElementById('forgotPassword').showModal()">CLICK HERE</span><br>or contact your
-               manager or site admin</p>
-         </div>
-
-         <!-- Modal -->
-         <div aria-hidden="true" aria-labelledby="myModalLabel" role="dialog" tabindex="-1" id="myModal"
-            class="modal fade">
-            <div class="modal-dialog">
-               <div class="modal-content">
-                  <div class="modal-header">
-                     <h4 class="modal-title">Forgot Password ?</h4>
-                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                     </button>
-                  </div>
-                  <div class="modal-body">
-                     <p>Enter your e-mail address below to reset your password.</p>
-                     <input type="text" name="email" placeholder="Email" autocomplete="off"
-                        class="form-control placeholder-no-fix">
-
-                  </div>
-                  <div class="modal-footer">
-                     <button data-dismiss="modal" class="btn btn-default" type="button">Cancel</button>
-                     <button class="btn btn-success" type="button">Submit</button>
-                  </div>
-               </div>
+            <div class="auth-secondary-actions">
+               <button class="auth-secondary-button" type="submit" name="send_login_link" value="1" formnovalidate>Email sign-in</button>
+               <button class="auth-secondary-button" type="button" onclick="document.getElementById('forgotPassword').showModal()">Forgotten password</button>
             </div>
+            <p class="auth-help">For email sign-in, enter your account email above. No password needed.</p>
          </div>
+
       </form>
 
-      <dialog id="forgotPassword">
-         <form method="post" action="<?php echo $_SERVER['PHP_SELF']; ?>">
-            <h4>Insert your email to get a recovery email</h4>
-            <div class="form-group">
-               <label>Email:</label>
-               <input type="text" class="form-control" name="resetEmail" placeholder="yoremail@domain.com" autofocus="">
+      <dialog id="forgotPassword" class="auth-dialog" aria-labelledby="forgot-password-heading">
+         <form method="post" action="/wccms/index.php">
+            <h3 id="forgot-password-heading">Reset your password</h3>
+            <p class="auth-intro">Enter your account email and we will send a password reset link.</p>
+            <label class="auth-field-label" for="reset-email">Email address</label>
+            <input type="email" id="reset-email" class="form-control" name="resetEmail" placeholder="you@example.com" autocomplete="email" required>
+            <div class="auth-secondary-actions">
+               <button class="auth-primary-button" type="submit" name="submitReset">Send reset link</button>
+               <button class="auth-secondary-button" type="button" onclick="document.getElementById('forgotPassword').close()">Cancel</button>
             </div>
-            <button class="btn btn-primary" type="submit" name="submitReset">Submit</button>
-            <button class="btn btn-secondary" type="button"
-               onclick="document.getElementById('forgotPassword').close()">Cancel</button>
          </form>
       </dialog>
    </div>

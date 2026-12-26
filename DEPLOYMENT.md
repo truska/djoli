@@ -48,3 +48,7 @@ provisioned separately.
 For the optional seven-day CMS login, see `private/REMEMBER-LOGIN.md`. Its token
 table is created automatically on first use when the application database account
 has CREATE permission, or can be installed using the included CLI setup script.
+
+For one-time email sign-in and the shared authentication screens, see
+`private/EMAIL-SIGN-IN.md`. Email uses the existing PHP mail setup; the new token
+table can be created automatically or through the included CLI setup script.
