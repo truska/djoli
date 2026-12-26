@@ -1,0 +1,63 @@
+/* Reuse the actual transparent O from djoli-logo.png (500 x 181).
+   The 184px crop starts at x=176, excluding the other letters. */
+.blog-index .blog-index-heading,
+.blog-stage .blog-stage-hero,
+.review-detail .review-heading,
+.standard-stage-heading,
+.feature-footer-main,
+.feature-header-masthead {
+    position:relative;
+    overflow:hidden;
+    isolation:isolate;
+    --logo-o-size:300px;
+    --logo-o-colour:#ffae45;
+    --logo-o-opacity:.18;
+    --logo-o-right:-16px;
+}
+.blog-index .blog-index-placeholder {
+    --logo-o-size:195px;
+    --logo-o-colour:#ffae45;
+    --logo-o-opacity:.68;
+    --logo-o-right:-12px;
+}
+.blog-index .blog-index-placeholder::after,
+.blog-index .blog-index-heading::after,
+.blog-stage .blog-stage-hero::after,
+.review-detail .review-heading::after,
+.standard-stage-heading::after,
+.feature-footer-main::after,
+.feature-header-masthead::after {
+    content:"";
+    position:absolute;
+    z-index:-1;
+    pointer-events:none;
+    width:var(--logo-o-size);
+    height:var(--logo-o-size);
+    right:var(--logo-o-right);
+    top:50%;
+    transform:translateY(-50%);
+    background:var(--logo-o-colour);
+    opacity:var(--logo-o-opacity);
+    -webkit-mask-image:url('/filestore/images/logos/djoli-logo.png');
+    mask-image:url('/filestore/images/logos/djoli-logo.png');
+    -webkit-mask-repeat:no-repeat;
+    mask-repeat:no-repeat;
+    -webkit-mask-size:calc(var(--logo-o-size) * 2.7173913) calc(var(--logo-o-size) * .98369565);
+    mask-size:calc(var(--logo-o-size) * 2.7173913) calc(var(--logo-o-size) * .98369565);
+    -webkit-mask-position:calc(var(--logo-o-size) * -.95652174) 0;
+    mask-position:calc(var(--logo-o-size) * -.95652174) 0;
+}
+.mixes-index .blog-index-heading { --logo-o-colour:#58d6da; }
+.mixes-index .blog-index-placeholder { --logo-o-colour:#58d6da; --logo-o-size:255px; --logo-o-opacity:.6; }
+.reviews-index .blog-index-heading,
+.review-detail .review-heading { --logo-o-colour:#ff9a89; }
+.reviews-index .blog-index-placeholder { --logo-o-colour:#ff9a89; --logo-o-size:220px; }
+.blog-stage .blog-stage-hero { --logo-o-size:410px; --logo-o-opacity:.22; --logo-o-right:8px; }
+.blog-related .blog-related-heading { --logo-o-size:200px; --logo-o-right:170px; --logo-o-opacity:.24; }
+@media(max-width:575px) {
+    .blog-index .blog-index-heading,
+    .review-detail .review-heading,
+    .standard-stage-heading { --logo-o-size:220px; --logo-o-opacity:.15; }
+    .blog-stage .blog-stage-hero { --logo-o-size:290px; --logo-o-right:-35px; --logo-o-opacity:.16; }
+    .blog-related .blog-related-heading { --logo-o-right:0; --logo-o-size:190px; }
+}

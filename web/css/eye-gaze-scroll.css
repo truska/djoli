@@ -1,0 +1,16 @@
+/* Public pages reserve a clear lane for the shared scroll controls. */
+:root { --site-scroll-lane:112px; }
+body { padding-right:var(--site-scroll-lane); }
+.container { max-width:1320px; }
+.site-scroll-tools { --scroll-controls-top:var(--site-scroll-top,0px); }
+body:has(#site-development-banner) { --site-scroll-top:32px; }
+body.modal-open .site-scroll-tools { visibility:hidden; }
+@media(max-width:767px) {
+    :root { --site-scroll-lane:0px; }
+    .site-scroll-tools { display:none; }
+}
+
+html[data-scroll-side="left"] body { padding-right:0; padding-left:var(--site-scroll-lane); }
+html[data-scroll-side="left"] .site-cookie-banner { right:0; left:var(--site-scroll-lane,0px); }
+html[data-scroll-side="left"] :is(.cms-content-element--full,.content-full-banner) { margin-left:calc(-1 * var(--site-scroll-lane,0px)); }
+html[data-scroll-side="left"] .cms-content-element--full > .content-full-banner { margin-left:0; }

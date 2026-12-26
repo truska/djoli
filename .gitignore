@@ -1,0 +1,21 @@
+# Server-managed files and private credentials
+/.env
+/.env.*
+/private/database-config.php
+/private/master-database-config.php
+/private/migration-backups/
+/private/artwork/
+/web/filestore/
+/web/stats/
+/web/error/
+/web/.well-known/
+/web/wccms/uploadedfiles/
+/web/wccms/scripts_dev/
+/web/wccms/setup-wccms.sh
+*.code-workspace
+*.log
+*.bak
+*.tar.gz
+*.sql.gz
+_notes/
+.DS_Store

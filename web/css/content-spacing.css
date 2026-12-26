@@ -1,0 +1,9 @@
+/* Two saved values control spacing around every element in the page stack. */
+.cms-content-element { display:flow-root; padding-top:var(--content-padding-top,0px); padding-bottom:var(--content-padding-bottom,0px); }
+.cms-content-element--full { width:calc(100% + var(--site-scroll-lane,0px)); }
+.cms-content-element--full > .content-full-banner { width:100%; padding:0; margin:0; }
+/* The containing runs provide horizontal alignment only. */
+.standard-stage-page .standard-stage-sections { padding-top:0; padding-bottom:0; }
+.cms-content-element > :is(.standard-stage-section,.story-block,.content-banner-section,.mainbody) { margin-top:0; margin-bottom:0; }
+.cms-content-element > :is(.standard-stage-section,.mainbody) { padding-top:0; padding-bottom:0; }
+.standard-stage-page .cms-content-element > :is(.blog-index,.blog-stage,.review-detail) { padding-top:0; padding-bottom:0; margin-top:0; margin-bottom:0; }

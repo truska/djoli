@@ -1,0 +1,8 @@
+/* Shared blog-index styling, with room to see the complete mix artwork. */
+.mixes-index .blog-index-image { height:210px; background:#172137; }
+.mixes-index .blog-index-image img { object-fit:contain; }
+.mixes-index .blog-index-card h2 { margin-bottom:10px; }
+.mixes-index .blog-index-card-body { padding:14px 16px; }
+.mixes-index .blog-index-placeholder { justify-content:center; height:210px; }
+.mixes-index .mix-index-unavailable .blog-index-read { color:#626977; }
+@media(max-width:575px) { .mixes-index .blog-index-image,.mixes-index .blog-index-placeholder { height:230px; } }

@@ -1,0 +1,5 @@
+/* Review cards share the blog/mix listing style; contain logos and event photos. */
+.reviews-index .blog-index-image { height:150px; background:#fff; }
+.reviews-index .blog-index-image img { object-fit:contain; }
+.reviews-index .blog-index-placeholder { height:150px; }
+.reviews-index .review-index-attribution { color:#515a68; font-size:0.9rem; font-weight:700; line-height:1.5; margin:0 0 12px; overflow-wrap:anywhere; }

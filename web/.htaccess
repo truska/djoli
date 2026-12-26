@@ -1,0 +1,50 @@
+## New Default .htaccess file
+
+## dj-oil..co.uk
+## djoli.witecanvas.com
+
+
+##reirect 301 index.php http://dj-oil..co.uk/welcome
+##redirect 301 index.html http://dj-oil..co.uk/welcome
+
+RewriteEngine on
+
+RewriteBase /
+
+# Handle friendly_name in the /quiz/ folder
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^quiz/([^/]+)$ /quiz/index.php?friendly_name=$1 [QSA,L]
+
+# Don't mess with certain requests eg. from the https ca. 
+RewriteCond %{REQUEST_URI} ^/?\.well-known.*$ [NC,OR]
+RewriteCond %{REQUEST_URI} ^/?robots\.txt$ 
+RewriteRule ^.*$ - [NC,L]
+
+
+
+#handle www/non-www
+##RewriteCond %{HTTP_HOST} ^dj-oil.\.co\.uk [NC]
+##RewriteRule ^(.*)$ https://dj-oil..co.uk/$1 [L,R=301]
+
+
+#handle http/https 
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301,NE]
+
+
+# Legacy videos are now blog posts; keep old links useful.
+RewriteRule ^my-videos(?:/.*)?$ /blog-index [R=302,L,NE]
+
+# Redirect specific older pages into inside.php
+RewriteRule ^/?$ /welcome [L,NC,QSA]
+RewriteRule ^home/?$ index.php?page=home [L,NC,QSA]
+##RewriteRule ^index(.*)$ https://dj-oil.co.uk/welcome [L,R=301]
+##RewriteRule ^index(.*)$ https:/dev-djoli.witecnvas.com/welcome [L,R=301]
+
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} !^/(favicon\.ico|apple-touch-icon.*\.png)$ [NC]
+RewriteRule ^(.*)$ inside.php?url=$1 [QSA,L]

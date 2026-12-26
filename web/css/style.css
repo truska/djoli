@@ -1,0 +1,269 @@
+/* CSS Document */
+
+:root {
+	--brand1: #F99D25 ;	/* Orange * - to use: var(--brandred) ; */	
+	--brand2: #303e48 ;	/* Red * - to use: var(--branddkgrey) ; */
+	--brand3: #222 ;	/* Red * - to use: var(--branddkgrey) ; */
+	
+	--text: #444 ;	/* Red * - to use: var(--brandmdgrey) ; */
+	--textlink: #555 ;	/* Red * - to use: var(--brandltgrey) ; */	
+	--textrev: #ccc ;	/* Red * - to use: var(--brandtext) ; */
+	
+}
+
+
+*{
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+.container {
+	max-width:1200px;
+}
+body{
+	margin: 0;
+	padding: 0;
+	font-family: 'Lato', sans-serif;
+	font-size:1rem;
+	font-weight:400;
+	color: var(--text) ;
+}
+
+h1 {
+	font-size:3rem;
+	padding-top:40px;
+	padding-bottom:20px;
+}
+h2 {
+	font-size:2.5rem;
+}
+h3 {
+	font-size:2rem;
+}
+h4 {
+	font-size:1.5rem;
+}
+p {
+	font-size:1rem;
+	font-weight:400;
+	color: var(--text) ;
+}
+p a {
+	color: var(--linktext) ;
+}
+a ,
+a:link ,
+a:visited {
+	text-decoration: none;
+}
+p a ,
+p a:link ,
+p a:visited {
+	font-size:0.9rem;
+	font-weight:400;
+	color: var(--textlink) ;
+
+}
+p a:hover ,
+p a:focus ,
+p a:active {
+	font-size:0.9rem;
+	font-weight:400;
+	color: var(--brand1) ;
+	text-decoration: none;
+}
+h1 {
+
+}
+h2 {
+	
+}
+h3 {
+	margin-bottom:0.80rem;
+}
+h4 {
+	margin-bottom:0.80rem;
+}
+h5 {
+	margin-bottom:0.80rem;
+}
+h6 {
+	font-weight:400;
+	margin-bottom:0.80rem;
+}
+a h1,
+a h2,
+a h3,
+a h4,
+a h5 ,
+a h6 {
+	color: var(--textlink) ;
+	text-decoration: none;
+}
+a:hover h1 ,
+a:hover h2 ,
+a:hover h3 ,
+a:hover h4 ,
+a:hover h5 ,
+a:hover h6 {
+	color: var(--brand1) ;
+	text-decoration: none;
+}
+.table p ,
+.table {
+	color: var(--textlink) ;
+}
+
+ul{
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.mainbody {
+	padding-left:50px; 
+	padding-right:50px;
+	padding-bottom:30px;
+}
+.background-image {
+	background-repeat: no-repeat;
+	background-position: center 31%;
+	background-size: cover;
+	padding-bottom: 100px;
+	background-attachment: fixed;
+}
+.footer-wrapper {
+	padding-top:50px;
+	background-color: var(--brand3) ;
+}
+
+.footer-wrapper h6 {
+	font-size:1.125rem ;
+	color: var(--textrev) ;
+}
+.footer-icon-img img {
+	max-width:100px;
+/*
+	padding-top:26px;
+	padding-left: 20px;
+*/
+}
+.footer-icon {
+    padding-top: 15px;
+    border-left: 1px solid var(--textrev);
+    border-right: 1px solid var(--textrev);
+    padding-left: 0px;
+}
+.footer-wrapper p , 
+.footer-wrapper p a , 
+.footer-wrapper p a:link {
+	color:var(--textrev);
+}
+.footer-wrapper p a:hover , 
+.footer-wrapper p a:focus , 
+.footer-wrapper p a:active {
+	color:var(--brand1);
+}
+.social-icon p ,
+.social-icon p a ,
+.social-icon p a:link {
+	color:var(--textrev);
+	font-size: 3.75rem;
+}
+.social-icon p a:focus,
+.social-icon p a:hover ,
+.social-icon p a:active {
+	color:var(--brand1);
+}
+.copyright-txt p {
+	font-size: 0.9rem;
+}
+
+
+
+/*=======chat Modal=======*/ 
+.footer-chat-btn {
+    position: fixed;
+    bottom: 0;
+    right: 80px;
+    width: 200px;
+	z-index:500;
+}
+.footer-chat-btn img {
+    max-width:200px;
+}
+.modal-open,
+.modal {
+	overflow-x: visible;
+	overflow: visible;
+}
+.modal-body {
+    padding: 0;
+}
+.modal-footer {
+    padding: 0 15px;
+    text-align: right;
+    border-top: 0;
+    background: #000;
+}
+
+.modal-body  {
+    position: relative;
+}
+.modal-body ul {
+    position: absolute; 
+    left: 7%;
+    top: 7%;
+}
+.modal-body li {
+    display: block;
+    line-height: 30px;
+    font-weight: 400;
+    font-size: 1.25rem;
+    color: #fff;
+}
+
+.chat-Modal .modal-dialog {
+    width: 480px;
+} 
+.chat-Modal .modal-content {
+padding: 40px;
+}
+.chat-Modal .form-control {
+    border: 0;
+    border-bottom: 2px solid #999;
+    box-shadow: none;
+    border-radius: 0;
+    padding: 15px 0;
+    height: auto;
+}
+.chat-Modal .form-control:focus {
+    border-bottom-color: #000;
+}
+.chat-Modal .modal-footer {
+    position: absolute;
+    right: -20px;
+    top: -20px;
+    border-radius: 50%;
+    padding: 2px 0;
+    height: 40px;
+    width: 40px;
+}
+
+/* Content layouts */
+
+.calltoaction .btn {
+	text-transform:uppercase;
+}
+/* Email above the header portrait. */
+.header-email a,
+.header-email a:link,
+.header-email a:visited {
+    color: var(--brand1);
+    text-decoration: none;
+}
+.header-email a:hover,
+.header-email a:focus,
+.header-email a:active {
+    color: #fff;
+}

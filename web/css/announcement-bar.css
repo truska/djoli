@@ -1,0 +1,10 @@
+/* Equal space either side keeps the title centred independently of the arrow. */
+.announcement-section .announcement-toggle { display:grid; grid-template-columns:56px minmax(0,1fr) 56px; align-items:center; width:100%; min-height:72px; padding:14px 0; cursor:pointer; }
+.announcement-toggle .announcement-toggle-heading { grid-column:2; text-align:center; font-size:clamp(1.2rem,2.2vw,1.5rem); font-weight:700; line-height:1.4; overflow-wrap:anywhere; }
+.announcement-toggle .announcement-toggle-icon { grid-column:3; justify-self:center; font-size:1.1rem; }
+.announcement-section .announcement-toggle:focus-visible { outline:3px solid currentColor; outline-offset:3px; }
+.announcement-toggle[aria-expanded="true"] .announcement-toggle-icon { transform:rotate(180deg); }
+.announcement-animation img {display:block;width:100%;height:auto;}
+.announcement-animation-toggle {display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:12px 18px;margin-top:12px;border:2px solid currentColor;border-radius:7px;background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer;}
+.announcement-animation-toggle[hidden] {display:none;}
+.announcement-animation-toggle:focus-visible {outline:3px solid currentColor;outline-offset:4px;}

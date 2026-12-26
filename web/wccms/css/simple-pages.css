@@ -1,0 +1,55 @@
+.simple-pages { color: #263442; font-size: 17px; }
+.simple-pages .simple-toolbar { display: flex; flex-wrap: wrap; gap: 16px; margin: 20px 0; }
+.simple-pages .simple-button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 12px 18px; border: 2px solid #315b78; border-radius: 7px; background: #fff; color: #173f5a; font-size: 18px; font-weight: 600; text-decoration: none; }
+.simple-pages .simple-button:hover { background: #e8f2fa; }
+.simple-pages .simple-button:focus-visible { outline: 3px solid #174ea6; outline-offset: 4px; }
+.simple-pages .simple-button:disabled { opacity: .45; cursor: default; }
+.simple-pages .primary { background: #245879; color: #fff; }
+.simple-pages .primary:hover { background: #173f5a; color: #fff; }
+.simple-pages .page-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); gap: 20px; }
+.simple-pages .page-choice { justify-content: flex-start; min-height: 88px; }
+.simple-pages .page-choice small { display: block; font-size: 14px; font-weight: normal; margin-top: 5px; }
+.simple-pages .section-list { list-style: none; padding: 0; }
+.simple-pages .section-card { background: #fff; border: 1px solid #c5d1db; border-radius: 8px; padding: 22px; margin-bottom: 20px; scroll-margin-top: 110px; }
+.simple-pages .section-card h2 { font-size: 23px; margin: 0 0 10px; }
+.simple-pages .section-description { display: flex; align-items: flex-start; gap: 20px; }
+.simple-pages .section-description img { width: 100px; height: 80px; object-fit: contain; }
+.simple-pages .section-summary { white-space: pre-line; }
+.simple-pages .status { display: inline-block; font-size: 14px; padding: 4px 10px; border-radius: 4px; background: #e6f2e9; color: #245b32; }
+.simple-pages .status.unpublished { background: #f0f0f0; color: #454545; }
+.simple-pages .section-actions { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 40px; width: 100%; margin-top: 18px; }
+.simple-pages .section-edit-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.simple-pages .section-actions form { display: inline; margin: 0; }
+.simple-pages .message { padding: 16px; background: #e6f2e9; color: #245b32; border: 1px solid #91b49a; margin-bottom: 20px; }
+.simple-pages .message.error { background: #fff0ec; color: #802b1c; }
+
+.simple-pages .publication-toggle small { display: block; font-size: 13px; font-weight: normal; margin-top: 3px; }
+.simple-pages .publication-toggle.is-published { background: #23743b; border-color: #23743b; color: #fff; }
+.simple-pages .publication-toggle.is-published:hover { background: #19592c; border-color: #19592c; }
+.simple-pages .publication-toggle.is-unpublished { background: #b52d2d; border-color: #b52d2d; color: #fff; }
+.simple-pages .publication-toggle.is-unpublished:hover { background: #922323; border-color: #922323; }
+
+
+/* Enlarge the artwork inside the original icon-and-gap footprint. */
+.simple-pages .page-choice { position:relative; padding-left:50px; gap:0; }
+.simple-pages .page-choice-icon { position:absolute; left:8px; top:50%; transform:translateY(-50%); width:28px; font-size:26px; line-height:1; text-align:center; }
+
+/* Numbered navigation stays visible even when a list has just one page. */
+.simple-pages .cms-pagination { gap:10px; align-items:center; justify-content:flex-end; }
+.simple-pages .cms-pagination .simple-button { min-width:52px; }
+.simple-pages .cms-pagination .is-current { background:#245879; color:#fff; border-color:#245879; }
+.simple-pages .cms-pagination .is-disabled { opacity:.45; cursor:default; }
+.simple-pages .cms-pagination-gap { padding:8px; }
+
+.announcement-list-summary { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; margin:16px 0; }
+.announcement-list-summary p { margin:0; }
+.simple-pages .announcement-list-summary .cms-pagination { margin:0 0 0 auto; }
+
+/* Announcement lists use the same compact two-row structure as Blogs. */
+.announcement-heading-row { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px 24px; margin:12px 0; }
+.announcement-heading { display:flex; flex-wrap:wrap; align-items:center; gap:12px 20px; }
+.announcement-heading h1 { margin:0; }
+.simple-pages .announcement-heading-row .simple-toolbar { margin:0; gap:12px; }
+.simple-pages .announcement-heading-row .announcement-tabs { margin-left:auto; }
+.announcement-list .announcement-list-summary { margin:12px 0; gap:12px 20px; }
+.announcement-list { padding-bottom:24px; }

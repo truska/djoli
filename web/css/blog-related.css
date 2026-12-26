@@ -1,0 +1,13 @@
+/* CMS content layout: eight recent posts in a compact four-column desktop grid. */
+.blog-index.blog-related { padding:0; }
+.blog-related .blog-related-heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px; padding:14px 22px; margin-bottom:18px; border-radius:13px; }
+.blog-related .blog-related-heading h2 { color:#fff; font-size:1.4375rem; line-height:1.25; font-weight:800; padding:0; margin:0; }
+.blog-related .blog-related-all { display:inline-flex; gap:14px; align-items:center; padding:8px 14px; min-height:40px; border:1px solid #778096; border-radius:24px; color:#fff; font-size:0.9rem; font-weight:700; text-decoration:none; }
+.blog-related .blog-related-all:hover { background:#ff9b32; color:#172137; border-color:#ff9b32; }
+.blog-related .blog-index-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+.blog-related .blog-index-card h2 { font-size:1rem; line-height:1.25; height:auto; }
+.blog-related .blog-index-image { height:112px; }
+.blog-related .blog-index-card-body { padding:12px; }
+.blog-related .blog-index-card p { font-size:0.9rem; line-height:1.5; height:auto; }
+@media(max-width:991px) { .blog-related .blog-index-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:575px) { .blog-related .blog-index-grid { grid-template-columns:1fr; } .blog-related .blog-related-heading { padding:16px; } .blog-related .blog-index-image { height:140px; } }

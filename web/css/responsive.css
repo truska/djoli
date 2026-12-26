@@ -1,0 +1,98 @@
+/* CSS Document */
+
+/* LG */
+@media only screen and (max-width: 1200px) {
+	.footer-chat-btn {
+		right: 55px;
+		width: 150px;
+
+	}
+	.footer-chat-btn img {
+		max-width:170px;
+	}
+	
+	
+}
+/* LG */
+@media only screen and (max-width: 1600px) {
+	.footer-chat-btn {
+		right: 55px;
+		width: 180px;
+
+	}
+	.footer-chat-btn img {
+		max-width:170px;
+	}
+	
+	
+}
+
+/* MD */
+@media only screen and (max-width: 992px) {
+	.footer-chat-btn {
+		right: 55px;
+		width: 160px;
+
+	}
+	.footer-chat-btn img {
+		max-width:140px;
+	}
+	
+	
+}
+
+
+/* SM */
+@media only screen and (max-width: 768px) {
+	
+	.horizontal.dropdown-menu.show {
+  		display: block;
+	}
+	h1 {
+	font-size:2rem;
+	}
+	h2 {
+		font-size:1.75rem;
+	}
+	h3 {
+		font-size:1.5rem;
+	}
+	h4 {
+		font-size:1.25rem;
+	}
+ 
+	.footer-chat-btn {
+		right: 55px;
+		width: 130px;
+
+	}
+	.footer-chat-btn img {
+		max-width:140px;
+	}
+
+}
+
+
+/* XS */
+@media only screen and (max-width: 576px) {
+	
+	.horizontal.dropdown-menu.show {
+ 		display: block;
+	}
+	.footer-chat-btn {
+		right: 1%;
+		width: 120px;
+	}
+	.footer-chat-btn img {
+		max-width:110px;
+	}
+	.mainbody {
+		padding-left:10px; 
+		padding-right:10px;
+		padding-bottom:15px;
+	}
+	
+}
+
+
+

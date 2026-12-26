@@ -1,0 +1,7 @@
+.mix-list .mix-stack { display: grid; gap: 14px; }
+.mix-list .mix-row { scroll-margin-top: 170px; }
+.mix-list .section-card { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 16px; }
+.mix-list .section-actions { margin: 0; padding: 0; }
+.mix-list .mix-external-link { display: inline-flex; align-items: center; gap: 6px; padding: 6px 8px; color: #173f5a; text-decoration: underline; }
+.mix-list .mix-external-link:focus-visible { outline: 3px solid #174ea6; outline-offset: 3px; }
+@media (max-width: 1100px) { .mix-list .section-card { grid-template-columns: minmax(0,1fr); } }

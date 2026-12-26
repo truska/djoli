@@ -1,0 +1,17 @@
+/* Image-only page section. Images fit intact; controls never cover the picture. */
+.content-banner-section { margin:0; border:1px solid #dedbd5; border-radius:18px; overflow:hidden; background:#172137; color:#fff; }
+.content-banner-section .carousel-item { margin-bottom:0; }
+.content-banner-section .carousel-item img { display:block; width:100%; height:auto; }
+.content-banner-section [aria-roledescription="carousel"] .carousel-item img { aspect-ratio:3 / 1; object-fit:contain; }
+.content-banner-section figcaption { padding:12px 20px; font-size:1rem; line-height:1.5; text-align:center; }
+.content-banner-controls { display:flex; flex-wrap:wrap; gap:16px; align-items:center; justify-content:space-between; padding:16px; border-top:1px solid #ffffff40; }
+.content-banner-controls button { min-width:56px; min-height:56px; padding:10px 14px; border:2px solid #8b96aa; border-radius:8px; background:#172137; color:#fff; font:700 1rem/1.4 Lato,Arial,sans-serif; cursor:pointer; }
+.content-banner-controls button:hover { color:#f99d25; }
+.content-banner-controls button:focus-visible { outline:3px solid #f99d25; outline-offset:3px; }
+.content-banner-indicators { display:flex; flex-wrap:wrap; gap:12px; }
+.content-banner-indicators .active { color:#172137; background:#f99d25; border-color:#f99d25; }
+@media(max-width:575px) { .content-banner-controls { justify-content:center; gap:12px; } .content-banner-indicators { order:3; justify-content:center; width:100%; } }
+
+/* The page stack renders full banners outside its constrained containers. */
+.content-full-banner { width:calc(100% + var(--site-scroll-lane,0px)); margin:0; border:0; border-radius:0; padding:0; line-height:0; }
+.content-full-banner img { display:block; width:100%; max-width:none; height:auto; }

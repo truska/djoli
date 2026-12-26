@@ -1,0 +1,44 @@
+# DJ Oli deployment
+
+Repository: git@github.com:truska/djoli.git
+
+## Layout
+
+`web/` is the public document root. `private/` is application code outside it.
+Deploy them as sibling directories. Keep Git metadata outside the document root.
+The whole-site snapshot includes current CMS code and required assets as ordinary
+files; the development CMS's separate Git repository remains untouched. Its old
+ignore rules are omitted so required images and bundled editor files are included.
+
+## Initial live deployment
+
+1. Confirm the live SSH host, account, website root and public hostname.
+2. Back up the live application, database and media before deployment.
+3. Check PHP 8 compatibility, required extensions (including PDO MySQL and GD),
+   Apache rewrite support and live virtual-host configuration.
+4. Deploy the application without overwriting server-managed files.
+5. Provision private/database-config.php and private/master-database-config.php
+   separately with live values for host, database, charset, username and password.
+   Restrict access while allowing the live PHP account to read them.
+6. Decide whether to use development content or retain existing live content.
+   Git does not transfer CMS content. Test database imports against a staging
+   database and review web/wccms/migrations/ and private/setup/ individually.
+   Do not run the entire migration collection automatically.
+7. Transfer web/filestore/ separately; agree how existing live uploads are handled.
+   Provision web/wccms/uploadedfiles/ and its access-control file if used. Verify
+   permissions allow the live PHP account to upload images.
+8. Review database preferences for live URLs, email and payment settings. The
+   Development banner is restricted to the development hostname.
+9. Test public pages, CMS login/editing, uploads, forms, media links and the scroll
+   controls on both sides before switching traffic.
+
+## Later releases and rollback
+
+Deploy a reviewed commit; preserve excluded configuration and media. Back up the
+live database before applying only the required migrations. Retain the previous
+application release and its corresponding database backup for rollback.
+
+## Status
+
+Prepared locally only. No push or live deployment has been performed. The live
+host, account, site directory and database/media transfer plan need confirmation.

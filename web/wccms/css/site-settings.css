@@ -1,0 +1,25 @@
+.settings-heading {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:12px 0;}
+.settings-heading h1 {margin:0;}
+.site-settings .simple-toolbar {margin:0;gap:12px;}
+.settings-tabs {display:flex;flex-wrap:wrap;gap:12px;margin:16px 0;}
+.settings-tabs [aria-current=page] {background:#245879;color:#fff;}
+.settings-form {max-width:1080px;background:#fff;border:1px solid #c5d1db;border-radius:8px;padding:24px;margin:18px 0;}
+.settings-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;}
+.settings-form label {display:block;font-size:18px;font-weight:600;margin:0 0 20px;}
+.settings-form small {display:block;font-size:16px;font-weight:400;margin:4px 0;}
+.settings-form input:not([type=hidden]),.settings-form select,.settings-form textarea {display:block;width:100%;min-height:56px;padding:12px;border:2px solid #728697;border-radius:5px;background:#fff;color:#263442;font-size:18px;margin-top:8px;}
+.settings-form :is(input,select,textarea):focus-visible {outline:3px solid #174ea6;outline-offset:3px;}
+.header-settings-preview {max-width:360px;width:100%;height:auto;border-radius:12px;margin-bottom:18px;}
+.menu-settings-list {list-style:none;padding:0;max-width:1080px;}
+.menu-settings-list li {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:white;border:1px solid #c5d1db;border-radius:8px;padding:14px;margin:10px 0;}
+.menu-settings-list li.is-child {margin-left:32px;border-left:5px solid #315b78;}
+.menu-settings-list h3 {margin:0;font-size:21px;}
+.menu-settings-list p {margin:4px 0;}
+.menu-settings-list .menu-actions {display:flex;flex-wrap:wrap;gap:10px;}
+.menu-settings-list form {margin:0;}
+@media(max-width:767px){.settings-grid {grid-template-columns:1fr;}.settings-form {padding:18px;}.menu-settings-list li.is-child {margin-left:14px;}}
+/* Menu rows share the content-section card and action controls. */
+.menu-settings-list li.section-card {display:block;padding:22px;margin-top:0;margin-bottom:20px;}
+.menu-settings-list .section-actions {grid-template-columns:minmax(0,1fr);}
+.menu-settings-list li {scroll-margin-top:110px;}
+#menu-editor {scroll-margin-top:110px;}

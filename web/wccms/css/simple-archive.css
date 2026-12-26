@@ -1,0 +1,10 @@
+.simple-pages .cms-archive-form {display:inline-flex;align-items:center;margin:0;}
+.cms-archive-button {display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:44px;height:44px;min-width:44px;padding:8px;border:1px solid #b42323;border-radius:6px;background:#fff;color:#b42323;cursor:pointer;}
+.cms-archive-button:hover {background:#fff0ec;color:#8c1616;}
+.cms-archive-button:focus-visible,#cms-archive-dialog button:focus-visible {outline:3px solid #174ea6;outline-offset:4px;}
+#cms-archive-dialog {width:min(580px,calc(100% - 32px));max-height:85vh;overflow:auto;border:2px solid #315b78;border-radius:12px;padding:28px;color:#263442;font-size:18px;}
+#cms-archive-dialog::backdrop {background:rgba(0,0,0,.6);}
+#cms-archive-dialog h2 {font-size:26px;margin:0 0 16px;}
+.cms-archive-dialog-actions {display:flex;flex-wrap:wrap;gap:16px;margin-top:24px;}
+#cms-archive-dialog button {min-height:56px;padding:12px 22px;border:2px solid #315b78;border-radius:7px;background:#fff;color:#173f5a;font-size:18px;font-weight:600;cursor:pointer;}
+#cms-archive-dialog #cms-archive-confirm {background:#b42323;border-color:#b42323;color:#fff;}

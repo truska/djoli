@@ -1,0 +1,37 @@
+/* Public accessibility defaults. Relative sizes respect browser preferences. */
+html { font-size:125%; }
+body { font-size:1rem; font-weight:400; line-height:1.65; overflow-wrap:break-word; }
+p { margin-bottom:.55em; }
+p a:link, p a:visited, p a:hover, p a:focus, p a:active { font-size:inherit; font-weight:inherit; text-decoration:none; }
+button, input, select, textarea, .btn, .form-control, .form-select { font-size:1rem; line-height:1.5; }
+button, .btn, .form-control, .form-select, .navbar a, .dropdown-item { min-height:56px; }
+button, .btn { min-width:56px; }
+.navbar a, .dropdown-item { white-space:normal; padding-block:.6rem; }
+:focus-visible { outline:3px solid #fff; outline-offset:3px; box-shadow:0 0 0 6px #172137; }
+body .blog-index .blog-index-pagination a,
+body .blog-index .blog-index-pagination>span:not(.blog-index-page-gap) { min-width:56px; min-height:56px; }
+body .blog-index .blog-index-pagination { gap:10px; }
+body .blog-index .blog-index-search button { width:56px; min-height:56px; }
+body .blog-index .blog-index-clear, body .blog-stage .blog-stage-jumps a,
+body .blog-stage .blog-stage-end a, body .blog-related .blog-related-all,
+body .review-detail .review-navigation a { min-height:56px; padding-block:12px; }
+body .blog-index .blog-index-card h2 { line-height:1.4; }
+body .blog-index .blog-index-card p { line-height:1.6; }
+body .blog-index .blog-index-heading, body .blog-index .blog-index-card-body { overflow-wrap:anywhere; }
+body .story-prose, body .blog-stage .blog-stage-prose, body .standard-stage-prose,
+body .review-detail .review-copy { line-height:1.65; }
+body .story-prose p, body .blog-stage .blog-stage-prose p,
+body .standard-stage-prose p, body .review-detail .review-copy p { margin-bottom:.55em; }
+body .header-email a { font-size:1rem; line-height:1.5; overflow-wrap:anywhere; }
+/* Give enlarged cards room before switching to a single column. */
+@media (max-width:767px) {
+    .blog-index .blog-index-heading { grid-template-columns:minmax(0,1fr); }
+    .blog-index .blog-index-grid { grid-template-columns:minmax(0,1fr); }
+}
+@media (prefers-reduced-motion:reduce) {
+    html { scroll-behavior:auto !important; }
+    *, *::before, *::after { animation:none !important; transition:none !important; }
+}
+
+/* Site preference: links use colour, weight and focus outlines, without underlines. */
+a:any-link { text-decoration:none !important; }

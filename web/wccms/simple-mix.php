@@ -1,0 +1,51 @@
+<?php
+ob_start();$pageType='';$simpleDashboard=true;$customcss='';
+require 'setting/main-top-files.php';require 'controllers/simpleMix.php';require_once __DIR__.'/../../private/CmsImages.php';
+$level=(int)($USER->getUserRole()['level'] ?? -1);
+if(!$user || !mixCan($conn,$level)){http_response_code(403);exit('You do not have permission to edit mixes.');}
+$mixId=filter_var($_GET['id'] ?? 0,FILTER_VALIDATE_INT) ?: 0;$isNew=!$mixId && ($_GET['new'] ?? '')==='1';
+if (($_GET['copy'] ?? '')==='1' || ($_POST['operation'] ?? '')==='copy') { http_response_code(403); exit('Copying mixes is no longer available.'); }
+if($isNew && !mixCan($conn,$level,'add')){http_response_code(403);exit('This mix action is not available for your account.');}
+$mix=$mixId?DB::query("SELECT * FROM feeds WHERE id=? AND mediatype='musicmix' AND archived=0",[$mixId])->fetch():($isNew?blankMix():null);
+if(!$mix){http_response_code(404);exit('Mix not found.');}
+$imageKind='mix';$imageLibrary=new CmsImages($conn,null,$imageKind);$imageProfile=$imageLibrary->profile();
+$_SESSION['simple_pages_csrf']=$_SESSION['simple_pages_csrf'] ?? bin2hex(random_bytes(32));
+$revision=hash('sha256',json_encode($mix));$values=$mix;$error='';$link=cmsFeedUrl($mix);$values['mediaref']=$link ?? $mix['mediaref'];
+$operationToken=is_string($_POST['operation_token'] ?? null)?$_POST['operation_token']:bin2hex(random_bytes(24));
+$imageSnapshot=$imageLibrary->snapshot($mixId);$imageRevision=$imageSnapshot['revision'];$imageDraft=$_POST['image_draft'] ?? '';$context=is_string($imageDraft)?($_SESSION['image_drafts'][$imageDraft] ?? null):null;
+if(!$context || ($context['kind'] ?? 'content')!=='mix' || (int)$context['section']!==$mixId || $context['created']<time()-86400){$imageDraft=bin2hex(random_bytes(24));$_SESSION['image_drafts'][$imageDraft]=['kind'=>'mix','section'=>$mixId,'page'=>0,'created'=>time()];}
+foreach($_SESSION['image_drafts'] as $token=>$context){if($context['created']<time()-86400)unset($_SESSION['image_drafts'][$token]);}
+$imageItems=$imageLibrary->items($imageSnapshot);$imageKeys=array_flip(['id','alt','caption','published']);$imageManifest=array_map(static fn($item)=>array_intersect_key($item,$imageKeys),$imageItems);
+if($_SERVER['REQUEST_METHOD']==='POST'){
+    foreach(['title','name','mediaref','date','showonweb'] as $field){if(is_string($_POST[$field] ?? null))$values[$field]=$_POST[$field];}
+    try{
+        if(!is_string($_POST['csrf'] ?? null) || !hash_equals($_SESSION['simple_pages_csrf'],$_POST['csrf']))throw new RuntimeException('This request has expired. Your changes are still shown below. Copy them before refreshing.');
+        $operation=$_POST['operation'] ?? 'save';if($operation!=='save')throw new RuntimeException('This action is not available.');
+        if(($isNew) && isset($_SESSION['simple_mix_creations'][$operationToken])){header('Location: simple-mix.php?id='.(int)$_SESSION['simple_mix_creations'][$operationToken]);exit;}
+        if(!is_string($_POST['revision'] ?? null))throw new RuntimeException('The mix version was not received. Please reopen this mix.');
+        if(!is_string($_POST['images_manifest'] ?? null) || strlen($_POST['images_manifest'])>100000 || !is_string($_POST['images_revision'] ?? null))throw new RuntimeException('The artwork selection was not received. Please reopen this mix.');
+        $imageManifest=json_decode($_POST['images_manifest'],true,64,JSON_THROW_ON_ERROR);if(!is_array($imageManifest) || !array_is_list($imageManifest))throw new RuntimeException('The artwork selection is not valid.');
+        $imageItems=$imageLibrary->editorItems($imageManifest,$imageSnapshot,$imageDraft,CmsImages::owner());
+        $conn->beginTransaction();$destinationId=saveMix($conn,$mixId,$_POST,$_POST['revision']);$imageLibrary->apply($mixId,$destinationId,$imageManifest,$_POST['images_revision'],$imageDraft,CmsImages::owner());$conn->commit();$imageLibrary->retainFiles();
+        if($isNew){$_SESSION['simple_mix_creations'][$operationToken]=$destinationId;if(count($_SESSION['simple_mix_creations'])>50)array_shift($_SESSION['simple_mix_creations']);}
+        $_SESSION['simple_mix_saved']=['id'=>$destinationId,'message'=>$isNew?'New mix saved.':'Saved.'];header('Location: simple-mix.php?id='.$destinationId);exit;
+    }catch(Throwable $exception){if($conn->inTransaction())$conn->rollBack();$imageLibrary->discardFiles();$error=$exception instanceof RuntimeException && !($exception instanceof PDOException)?$exception->getMessage():'Your changes could not be saved. They are still shown below. Please try again.';if($exception instanceof PDOException)error_log('Simplified mix save failed: '.$exception->getCode());if(is_string($_POST['revision'] ?? null))$revision=$_POST['revision'];if(is_string($_POST['images_revision'] ?? null))$imageRevision=$_POST['images_revision'];}
+}
+if(!is_array($imageManifest) || !array_is_list($imageManifest))$imageManifest=array_map(static fn($item)=>array_intersect_key($item,$imageKeys),$imageItems);
+$saved=$_SESSION['simple_mix_saved'] ?? null;unset($_SESSION['simple_mix_saved']);
+?>
+<!doctype html><html lang="en"><head><?php include 'include/header-code.php'; ?>
+<link rel="stylesheet" href="css/simple-pages.css?v=<?= filemtime(__DIR__.'/css/simple-pages.css') ?>"><link rel="stylesheet" href="css/simple-section.css?v=<?= filemtime(__DIR__.'/css/simple-section.css') ?>"><link rel="stylesheet" href="css/simple-blogs.css?v=<?= filemtime(__DIR__.'/css/simple-blogs.css') ?>">
+</head><body><script>if(window.matchMedia('(min-width: 769px)').matches)document.body.classList.add('is-sidebar-nav-open');</script>
+<section id="container"><?php include 'include/header.php';include 'include/sidebar.php'; ?><section id="main-content"><section class="wrapper simple-pages section-editor">
+<nav class="simple-toolbar" aria-label="Mix navigation"><a class="simple-button" href="simple-mixes.php#mix-<?= $mixId ?>"><i class="fa fa-arrow-left" aria-hidden="true"></i> Back to mixes</a><a class="simple-button" href="dashboard.php"><i class="fa fa-home" aria-hidden="true"></i> Home</a><?php if($link): ?><a class="simple-button" href="<?= mixEscape($link) ?>" target="_blank" rel="noopener"><i class="fa fa-arrow-up-right-from-square" aria-hidden="true"></i> Open Mixcloud</a><?php endif; ?></nav>
+<h1><?= $isNew?'New mix':'Edit mix' ?></h1><p class="editor-context"><?= mixEscape($mix['title'] ?: 'New mix') ?></p>
+<?php if($saved && (int)$saved['id']===$mixId): ?><div class="message" role="status"><?= mixEscape($saved['message']) ?></div><?php endif; ?><?php if($error): ?><div class="message error" role="alert"><?= mixEscape($error) ?></div><?php endif; ?>
+<p><?= $mix['showonweb']==='Yes'?'This mix is published. Saving updates it on the website.':'This mix is not published. You can publish it from Settings or the mixes list.' ?></p>
+<form id="section-edit-form" method="post"><input type="hidden" name="csrf" value="<?= mixEscape($_SESSION['simple_pages_csrf']) ?>"><input type="hidden" name="revision" value="<?= mixEscape($revision) ?>"><input type="hidden" name="operation_token" value="<?= mixEscape($operationToken) ?>">
+<div class="editor-tabs" role="tablist" aria-label="Mix editor"><button type="button" class="simple-button editor-tab" id="text-tab" role="tab" aria-selected="true" aria-controls="text-panel" tabindex="0"><i class="fa fa-align-left" aria-hidden="true"></i> Text</button><button type="button" class="simple-button editor-tab" id="settings-tab" role="tab" aria-selected="false" aria-controls="settings-panel" tabindex="-1"><i class="fa fa-gear" aria-hidden="true"></i> Settings</button><button type="button" class="simple-button editor-tab" id="image-tab" role="tab" aria-selected="false" aria-controls="image-panel" tabindex="-1"><i class="fa fa-image" aria-hidden="true"></i> Image</button></div>
+<section id="text-panel" class="editor-tab-panel" role="tabpanel" aria-labelledby="text-tab"><div class="editor-panel"><h2>Title and Mixcloud address</h2><label for="mix-title">Title</label><input id="mix-title" name="title" type="text" maxlength="64" required value="<?= mixEscape($values['title']) ?>"><label for="mix-url">Mixcloud address</label><p class="field-help" id="mix-url-help">Copy the full address of the mix from Mixcloud and paste it here. The website will open this mix directly.</p><input id="mix-url" name="mediaref" type="text" maxlength="512" required value="<?= mixEscape($values['mediaref']) ?>" placeholder="https://www.mixcloud.com/oli-peter/my-mix/" aria-describedby="mix-url-help"></div></section>
+<section id="settings-panel" class="editor-tab-panel" role="tabpanel" aria-labelledby="settings-tab" hidden><div class="editor-panel"><h2>Mix settings</h2><label for="mix-date">Mix date</label><p class="field-help" id="mix-date-help">Newest dates appear first in the mixes list.</p><input id="mix-date" name="date" type="date" required min="1000-01-01" max="9999-12-31" value="<?= mixEscape($values['date']) ?>" aria-describedby="mix-date-help"><label for="mix-published">Publication</label><select id="mix-published" name="showonweb"><option value="No" <?= $values['showonweb']==='No'?'selected':'' ?>>Not published</option><option value="Yes" <?= $values['showonweb']==='Yes'?'selected':'' ?>>Published</option></select><label for="mix-name">Internal name (optional)</label><p class="field-help" id="mix-name-help">Helps identify this mix in the CMS. Leave blank to use the title.</p><input id="mix-name" name="name" type="text" maxlength="128" value="<?= mixEscape($values['name']) ?>" aria-describedby="mix-name-help"><p class="field-help">These entries are music mixes linked to Mixcloud.</p></div>
+</section>
+<?php include __DIR__.'/include/simple-image-panel.php'; ?><div class="section-save-dock"><span id="editor-save-status" role="status"></span><button id="section-save" class="simple-button primary" type="submit" disabled><i class="fa fa-check" aria-hidden="true"></i> Save</button></div></form></section></section>
+<?php include 'include/footer-code.php'; ?><script src="js/section-images.js?v=<?= filemtime(__DIR__.'/js/section-images.js') ?>"></script><script src="js/simple-section.js?v=<?= filemtime(__DIR__.'/js/simple-section.js') ?>"></script></section></body></html>

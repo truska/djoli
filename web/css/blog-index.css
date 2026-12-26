@@ -1,0 +1,49 @@
+/* Compact public blog index, matching the Stage detail layout. */
+.blog-index { --index-ink:#172137; --index-orange:#ff9b32; padding:0; color:var(--index-ink); }
+.blog-index .blog-index-heading { display:grid; grid-template-columns:minmax(0,1fr) minmax(260px,.7fr); gap:32px; align-items:center; padding:24px 30px; border-radius:18px; background:var(--index-ink); color:#fff; }
+.blog-index .blog-index-eyebrow { display:flex; align-items:center; gap:9px; font-size:0.9rem; font-weight:700; letter-spacing:1.2px; color:#f4c999; }
+.blog-index .blog-index-eyebrow>span { width:8px; height:8px; border-radius:50%; background:var(--index-orange); }
+.blog-index h1 { color:#fff; font-size:clamp(1.625rem,3vw,2.25rem); line-height:1.1; font-weight:800; letter-spacing:-.6px; margin:8px 0 7px; padding:0; }
+.blog-index .blog-index-heading p { color:#e0e4ed; margin:0; padding:0; font-size:0.9rem; line-height:1.5; }
+.blog-index .blog-index-search label { display:block; margin:0 0 7px; font-size:0.9rem; font-weight:700; }
+.blog-index .blog-index-search-field { display:flex; padding:4px; border-radius:10px; background:#fff; }
+.blog-index .blog-index-search input { flex:1; width:0; min-width:0; border:0; border-radius:6px; padding:8px 10px; color:var(--index-ink); background:#fff; font:inherit; font-size:1rem; }
+.blog-index .blog-index-search button { display:flex; align-items:center; justify-content:center; width:46px; min-height:42px; flex-shrink:0; border:0; border-radius:7px; background:var(--index-orange); color:var(--index-ink); cursor:pointer; }
+.blog-index .blog-index-search small { display:block; font-size:0.9rem; color:#d0d6e1; margin-top:5px; }
+.blog-index .blog-index-results { scroll-margin-top:48px; }
+.blog-index .blog-index-toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin:18px 0; }
+.blog-index .blog-index-count { margin:0 auto 0 0; padding:0; font-size:0.9rem; color:#434e60; }
+.blog-index .blog-index-sort { color:#5c6473; font-size:0.9rem; }
+.blog-index .blog-index-clear { color:#8d4300; font-size:0.9rem; text-decoration:none; }
+.blog-index .blog-index-pagination { display:flex; align-items:center; flex-wrap:wrap; gap:5px; }
+.blog-index .blog-index-pagination a,.blog-index .blog-index-pagination>span:not(.blog-index-page-gap) { display:inline-flex; align-items:center; justify-content:center; min-width:36px; min-height:38px; padding:6px 10px; border:1px solid #ced3dc; border-radius:8px; background:#fff; font-size:0.9rem; color:var(--index-ink); font-weight:700; text-decoration:none; }
+.blog-index .blog-index-pagination .is-current { background:var(--index-ink)!important; border-color:var(--index-ink)!important; color:#fff!important; }
+.blog-index .blog-index-pagination .is-disabled { opacity:.45; }
+.blog-index .blog-index-pagination a:hover { background:#ffe4c9; border-color:#b65a00; }
+.blog-index .blog-index-page-gap { padding:0 2px; }
+.blog-index .blog-index-search-summary { font-size:0.9rem; margin:0 0 16px; overflow-wrap:anywhere; }
+.blog-index .blog-index-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.blog-index .blog-index-card { min-width:0; border:1px solid #dededb; background:#fffdf9; border-radius:13px; overflow:hidden; }
+.blog-index .blog-index-story { display:flex; flex-direction:column; height:100%; color:var(--index-ink); text-decoration:none; }
+.blog-index .blog-index-image { position:relative; height:118px; overflow:hidden; background:#dfe3e9; }
+.blog-index .blog-index-image img { display:block; width:100%; height:100%; object-fit:cover; }
+.blog-index .blog-index-video { position:absolute; bottom:8px; right:8px; display:flex; align-items:center; gap:6px; border-radius:16px; padding:4px 9px; background:#172137ed; color:#fff; font-size:0.9rem; font-weight:700; }
+.blog-index .blog-index-card-body { padding:12px 16px; display:flex; flex-direction:column; flex:1; min-width:0; }
+.blog-index .blog-index-card time { color:#626977; font-size:0.9rem; line-height:1.4; }
+.blog-index .blog-index-card h2 { display:block; font-size:1.125rem; line-height:1.22; height:auto; font-weight:800; margin:6px 0; padding:0; color:var(--index-ink); overflow-wrap:anywhere; }
+.blog-index .blog-index-card p { display:block; font-size:0.9rem; line-height:1.4; height:auto; padding:0; margin:0 0 10px; color:#515a68; }
+.blog-index .blog-index-read { display:flex; align-items:center; justify-content:space-between; gap:10px; padding-top:8px; border-top:1px solid #e4e0d9; margin-top:auto; font-size:0.9rem; font-weight:800; color:#8d4300; }
+.blog-index .blog-index-story:hover h2 { color:#994800; }
+.blog-index .blog-index-card:hover { border-color:#c57830; box-shadow:0 4px 16px #1721370a; }
+.blog-index .blog-index-bottom { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; align-items:center; margin-top:18px; }
+.blog-index .blog-index-bottom>span { font-size:0.9rem; color:#626977; }
+.blog-index .blog-index-empty { border:1px dashed #aeb7c5; padding:30px; border-radius:12px; text-align:center; background:#fffdf9; }
+.blog-index .blog-index-empty h2 { color:var(--index-ink); font-size:1.4375rem; margin:0 0 10px; }
+.blog-index .blog-index-empty p { font-size:0.9375rem; color:#515a68; }
+.blog-index .blog-index-empty a { display:inline-block; padding:10px 16px; border-radius:24px; background:var(--index-ink); color:#fff; font-weight:700; }
+.blog-index a:focus-visible,.blog-index button:focus-visible,.blog-index input:focus-visible { outline:3px solid #1765ba; outline-offset:3px; }
+.blog-index .blog-index-story:focus-visible { outline-offset:-4px; }
+@media(max-width:991px) { .blog-index .blog-index-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .blog-index .blog-index-heading { gap:22px; } }
+@media(max-width:575px) { .blog-index .blog-index-heading { grid-template-columns:1fr; gap:18px; padding:22px; } .blog-index .blog-index-grid { grid-template-columns:1fr; } .blog-index .blog-index-image { height:140px; } .blog-index .blog-index-pagination { gap:4px; } .blog-index .blog-index-pagination a,.blog-index .blog-index-pagination>span:not(.blog-index-page-gap) { min-width:32px; padding:5px 8px; font-size:0.9rem; } .blog-index .blog-index-sort { display:none; } }
+
+.blog-index .blog-index-placeholder { display:flex; align-items:center; justify-content:flex-start; height:100%; padding:22px; overflow:hidden; isolation:isolate; position:relative; background:#172137; color:#f4c999; font-size:0.9375rem; font-weight:800; letter-spacing:1px; }

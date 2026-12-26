@@ -1,0 +1,15 @@
+/* Loaded only on the development hostname, on public and admin pages. */
+body { padding-top: 32px !important; }
+#site-development-banner {
+    position: fixed; inset: 0 0 auto; height: 32px; z-index: 2147483647;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0; padding: 0 12px; box-sizing: border-box;
+    background: #c40000; color: #fff;
+    font: 700 16px/1.2 Arial, sans-serif; letter-spacing: .5px;
+}
+/* Keep the CMS navigation below the marker. Save remains fixed at the bottom. */
+header.header { top: 32px !important; }
+#sidebar { top: 32px; height: calc(100% - 32px); }
+.simple-pages .section-card { scroll-margin-top: 142px; }
+.blog-list .blog-row { scroll-margin-top: 122px; }
+.mix-list .mix-row { scroll-margin-top: 202px; }
