@@ -13,7 +13,7 @@ $superTextColor = preg_match('/^#[0-9a-fA-F]{6}$/D', $superAnnouncement['textcol
 #super-announcement :is(.modal-content,.super-header,.modal-body,.modal-footer) { background: <?= $superBackground ?>; color: <?= $superTextColor ?>; }
 #super-announcement .super-title { text-align: center; font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 700; line-height: 1.15; margin-bottom: 1rem; }
 #super-announcement .super-subtitle { text-align: center; font-size: clamp(1.25rem, 3vw, 1.75rem); margin-bottom: 1.5rem; }
-#super-announcement .modal-body { overflow-wrap: anywhere; }
+#super-announcement .modal-body { padding-inline:clamp(20px,4vw,40px); overflow-wrap:anywhere; }
 #super-announcement .modal-body :is(p,h1,h2,h3,h4,h5,h6,a) { color: inherit; }
 #super-announcement .modal-body img { max-width: 100%; height: auto; }
 #super-announcement .super-close { border: 0; background: transparent; color: inherit; font-size: 2rem; line-height: 1; padding: .5rem; }
