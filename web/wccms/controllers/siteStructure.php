@@ -89,19 +89,20 @@ function saveWebsiteMenu(PDO $db,array $input): void
     else foreach($siblings as $n=>$r) DB::run($db,'UPDATE menu SET submenu=?,sort=? WHERE id=?',[($n+1)*10,($n+1)*10,$r['id']]);
 }
 /** Decode and re-encode uploaded photographs; never serve uploaded source bytes. */
-function websiteHeaderUpload(array $upload): string
+function websiteHeaderUpload(array $upload, string $kind = 'header'): string
 {
-    if (($upload['error'] ?? UPLOAD_ERR_NO_FILE)!==UPLOAD_ERR_OK) throw new RuntimeException('The image could not be uploaded. Choose a JPEG, PNG or WebP up to 20 MB.');
+    if (($upload['error'] ?? UPLOAD_ERR_NO_FILE)!==UPLOAD_ERR_OK) throw new RuntimeException(in_array($upload['error'] ?? 0,[UPLOAD_ERR_INI_SIZE,UPLOAD_ERR_FORM_SIZE],true)?'This image exceeds the server upload limit. Choose a smaller image.':'The image upload was interrupted. Please try again.');
     if (!is_uploaded_file($upload['tmp_name']) || $upload['size']>20*1024*1024) throw new RuntimeException('Choose an image up to 20 MB.');
     $info=@getimagesize($upload['tmp_name']);
     if (!$info || !in_array($info[2],[IMAGETYPE_JPEG,IMAGETYPE_PNG,IMAGETYPE_WEBP],true) || $info[0]*$info[1]>24000000) throw new RuntimeException('Choose a JPEG, PNG or WebP photograph up to 24 million pixels.');
     $source=match($info[2]) { IMAGETYPE_JPEG=>@imagecreatefromjpeg($upload['tmp_name']),IMAGETYPE_PNG=>@imagecreatefrompng($upload['tmp_name']),IMAGETYPE_WEBP=>@imagecreatefromwebp($upload['tmp_name']) };
     if (!$source) throw new RuntimeException('This image could not be read.');
-    $scale=min(1,1600/max($info[0],$info[1])); $width=max(1,(int)round($info[0]*$scale)); $height=max(1,(int)round($info[1]*$scale));
+    $scale=min(1,($kind==='background'?2560:1600)/max($info[0],$info[1])); $width=max(1,(int)round($info[0]*$scale)); $height=max(1,(int)round($info[1]*$scale));
     $output=imagecreatetruecolor($width,$height); imagefill($output,0,0,imagecolorallocate($output,255,255,255));
     imagecopyresampled($output,$source,0,0,0,0,$width,$height,$info[0],$info[1]);
-    $name='cms-header-'.bin2hex(random_bytes(16)).'.webp'; $path=__DIR__.'/../../filestore/images/content/'.$name;
-    try { if (!imagewebp($output,$path,88)) throw new RuntimeException('The header image could not be saved.'); }
+    $name='cms-'.($kind==='background'?'background':'header').'-'.bin2hex(random_bytes(16)).'.webp'; $path=__DIR__.'/../../filestore/images/content/'.$name;
+    try { if (!imagewebp($output,$path,88)) throw new RuntimeException('The image could not be saved.'); chmod($path,0644); }
+    catch(Throwable $error) { @unlink($path); throw $error; }
     finally { imagedestroy($source); imagedestroy($output); }
     return $name;
 }

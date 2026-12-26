@@ -32,8 +32,12 @@ $USER = new User($userid, $_SESSION['orderno'] ?? '');
    echo "<div class='pagetopbannerbg'>";
 
    include("includes/header.php");
-   $pageBackgroundUrl = rtrim($baseURL, '/') . '/filestore/images/content/' . rawurlencode(basename($pageBackground));
-   $pageBackgroundStyle = '--site-page-background-image:url("' . $pageBackgroundUrl . '")';
+   $backgroundImage = sitePickImage(siteBackgroundSettings($conn));
+   $pageBackgroundStyle = '--site-page-background-image:none';
+   if ($backgroundImage) {
+      $pageBackgroundUrl = rtrim($baseURL, '/') . '/filestore/images/content/' . rawurlencode($backgroundImage['file']);
+      $pageBackgroundStyle = '--site-page-background-image:url("' . $pageBackgroundUrl . '")';
+   }
    echo '<div class="site-page-background" style="' . htmlspecialchars($pageBackgroundStyle, ENT_QUOTES, 'UTF-8') . '">';
 
    if ($pageLayout) {

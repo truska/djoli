@@ -94,6 +94,7 @@ include('setting/main-top-files.php');
                                                    <a class="dashboard-action" href="simple-announcements.php"><i class="fa fa-bullhorn" aria-hidden="true"></i> Announcements</a>
                                                    <a class="dashboard-action" href="simple-mixes.php"><i class="fa fa-headphones" aria-hidden="true"></i> Mixes</a>
                                                    <button class="dashboard-action" type="button" id="open-menu-confirm" aria-haspopup="dialog" aria-controls="menu-confirm"><i class="fa fa-list" aria-hidden="true"></i> Menu</button>
+                                                   <a class="dashboard-action" href="simple-design.php"><i class="fa fa-images" aria-hidden="true"></i> Global Design</a>
                                                    <a class="dashboard-action" href="simple-settings.php"><i class="fa fa-gear" aria-hidden="true"></i> Settings</a>
                                                </div>
                                            </div>

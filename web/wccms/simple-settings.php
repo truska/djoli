@@ -4,12 +4,17 @@ if (empty($menuScreen) && ($_GET['tab'] ?? '') === 'menu') {
 }
 ob_start(); $pageType=''; $simpleDashboard=true; $customcss='';
 require 'setting/main-top-files.php';require_once 'controllers/simpleArchive.php'; require 'controllers/siteStructure.php';
-if (!$user || !structureAccess($USER->getUserRole(),2,'recordPreferences.php')) { http_response_code(403); exit('You do not have permission to manage website settings.'); }
+if (!$user || !empty($user['archived']) || !structureAccess($USER->getUserRole(),2,'recordPreferences.php')) { http_response_code(403); exit('You do not have permission to manage website settings.'); }
 function settingsEscape($v): string { return htmlspecialchars((string)$v,ENT_QUOTES,'UTF-8'); }
-$tab=!empty($menuScreen)?'menu':'header';
+$tab=!empty($menuScreen)?'menu':(!empty($designScreen)?(($_GET['tab'] ?? '')==='background'?'background':'header'):'global');
 $menuRoute='simple-menu.php';
-$_SESSION['structure_csrf'] ??= bin2hex(random_bytes(32)); $error=''; $newImage='';
-$header=siteHeaderSettings($conn); $headerRevision=structureRevision($header);
+require_once __DIR__.'/../../private/SiteImageLibrary.php';
+$imageLibrary=new SiteImageLibrary($conn);$imageLibrary->ensureRows();
+$_SESSION['structure_csrf'] ??= bin2hex(random_bytes(32));
+$error='';$createdImages=[];$protectLast=false;
+$isJson=($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '')==='XMLHttpRequest';
+$imageSettings=in_array($tab,['header','background'],true)?$imageLibrary->read($tab):[];
+$globalValues=siteGlobalSettings($conn);
 $rows=websiteMenuRows($conn); $menuRevision=structureRevision($rows);
 $editId=max(0,(int)($_GET['edit'] ?? 0)); $edit=null;
 foreach($rows as $row) if((int)$row['id']===$editId)$edit=$row;
@@ -23,23 +28,38 @@ if($edit){
 }
 if($_SERVER['REQUEST_METHOD']==='POST'){
     try{
-        if(!is_string($_POST['csrf'] ?? null)||!hash_equals($_SESSION['structure_csrf'],$_POST['csrf']))throw new RuntimeException('This request expired. Refresh the page and try again.');
+        if(!is_string($_POST['csrf'] ?? null)||!hash_equals($_SESSION['structure_csrf'],$_POST['csrf']))throw new RuntimeException('This request expired, or the upload is larger than the server limit. Refresh and select fewer images.');
         $conn->beginTransaction();
-        if($tab==='header'){
-            $current=siteHeaderSettings($conn,true);
-            if(!hash_equals(structureRevision($current),(string)($_POST['revision'] ?? '')))throw new RuntimeException('The header has changed. Reload it before saving.');
-            $header=$current; $header['tagline']=structureText($_POST,'tagline',160,false); $header['alt']=structureText($_POST,'image_description',256,false);
-            if(($_FILES['image']['error'] ?? UPLOAD_ERR_NO_FILE)!==UPLOAD_ERR_NO_FILE){ $newImage=websiteHeaderUpload($_FILES['image']);$header['image']=$newImage; }
-            if(($_POST['reset_image'] ?? '')==='Yes' && !$newImage)$header['image']='';
-            DB::run($conn,"UPDATE cms_site_settings SET value=? WHERE name='header'",[json_encode($header,JSON_UNESCAPED_UNICODE)]);
-        }else saveWebsiteMenu($conn,$_POST);
-        $conn->commit(); $_SESSION['site_settings_notice']=$tab==='header'?'Header saved.':'Menu saved.';
-        header('Location: '.($tab==='menu'?$menuRoute.(!empty($_POST['id'])?'#menu-'.(int)$_POST['id']:''):'simple-settings.php'));exit;
+        if(in_array($tab,['header','background'],true)){
+            $uploads=[];
+            if(($_POST['action'] ?? '')==='upload'){
+                $files=$_FILES['images'] ?? [];
+                $names=$files['name'] ?? [];
+                if(!is_array($names) || count($names)>SiteImageLibrary::MAX_IMAGES)throw new RuntimeException('Choose up to '.SiteImageLibrary::MAX_IMAGES.' images at a time.');
+                foreach($names as $n=>$name){
+                    $file=['name'=>$name,'tmp_name'=>$files['tmp_name'][$n] ?? '', 'size'=>$files['size'][$n] ?? 0,'error'=>$files['error'][$n] ?? UPLOAD_ERR_NO_FILE];
+                    if($file['error']===UPLOAD_ERR_NO_FILE)continue;
+                    if(!is_string($name)||!is_string($file['tmp_name']))throw new RuntimeException('Choose valid image files.');
+                    $newImage=websiteHeaderUpload($file,$tab);$createdImages[]=$newImage;
+                    $uploads[]=['id'=>bin2hex(random_bytes(12)),'file'=>$newImage,'name'=>mb_substr(basename($name),0,180),'alt'=>'','published'=>true];
+                }
+            }
+            $imageSettings=$imageLibrary->apply($tab,$_POST,$uploads);
+        }elseif($tab==='global')$imageLibrary->saveGlobal($_POST);
+        else saveWebsiteMenu($conn,$_POST);
+        $conn->commit();
+        if($isJson){$_SESSION['site_settings_notice']='Images uploaded.';ob_clean();header('Content-Type: application/json');echo json_encode(['revision'=>SiteImageLibrary::revision($imageSettings)]);exit;}
+        $_SESSION['site_settings_notice']=$tab==='menu'?'Menu saved.':($tab==='global'?'Global settings saved.':'Image settings saved.');
+        $redirect=$tab==='menu'?$menuRoute.(!empty($_POST['id'])?'#menu-'.(int)$_POST['id']:''):($tab==='global'?'simple-settings.php':'simple-design.php?tab='.$tab);
+        header('Location: '.$redirect,true,303);exit;
     }catch(Throwable $e){
         if($conn->inTransaction())$conn->rollBack();
-        if($newImage)@unlink(__DIR__.'/../filestore/images/content/'.$newImage);
+        foreach($createdImages as $createdImage)@unlink(__DIR__.'/../filestore/images/content/'.$createdImage);
+        $protectLast=$e instanceof SiteImageLastRequired;
         $error=$e instanceof RuntimeException && !$e instanceof PDOException?$e->getMessage():'The settings could not be saved. Please try again.';
-        if($tab==='header'){$header['tagline']=(string)($_POST['tagline'] ?? $header['tagline']);$header['alt']=(string)($_POST['image_description'] ?? $header['alt']);$header['image']=siteHeaderSettings($conn)['image'];$headerRevision=(string)($_POST['revision'] ?? '');}
+        if($isJson){ob_clean();http_response_code(422);header('Content-Type: application/json');echo json_encode(['error'=>$error,'protectLast'=>$protectLast]);exit;}
+        if(in_array($tab,['header','background'],true))$imageSettings=$imageLibrary->read($tab);
+        elseif($tab==='global')$globalValues=array_intersect_key($_POST,$globalValues)+$globalValues;
         elseif(!in_array($_POST['action'] ?? '', ['move','publication'],true)){$menuValues=array_intersect_key($_POST,$menuValues)+$menuValues;$menuRevision=(string)($_POST['revision'] ?? '');}
     }
 }
@@ -47,22 +67,26 @@ $notice=$_SESSION['site_settings_notice'] ?? '';unset($_SESSION['site_settings_n
 $pages=DB::query("SELECT id,name,showonweb FROM pages WHERE archived=0 AND showincms=1 AND showonweb='Yes' ORDER BY name,id")->fetchAll();
 $csrf=settingsEscape($_SESSION['structure_csrf']);
 ?>
-<!DOCTYPE html><html lang="en"><head><?php include 'include/header-code.php'; ?><link rel="stylesheet" href="css/simple-pages.css"><link rel="stylesheet" href="css/site-settings.css"></head><body>
+<!DOCTYPE html><html lang="en"><head><?php include 'include/header-code.php'; ?><link rel="stylesheet" href="css/simple-pages.css"><link rel="stylesheet" href="css/site-settings.css?v=<?= filemtime(__DIR__.'/css/site-settings.css') ?>"></head><body>
 <script>if(matchMedia('(min-width:769px)').matches)document.body.classList.add('is-sidebar-nav-open');</script>
 <section id="container"><?php include 'include/header.php';include 'include/sidebar.php';?><section id="main-content"><section class="wrapper simple-pages site-settings"><?php cmsArchiveNotice(); ?>
-<div class="settings-heading"><h1><?= $tab==='menu'?'Menu':'Website settings' ?></h1><nav class="simple-toolbar"><a class="simple-button" href="dashboard.php">Home</a><?php if($tab==='menu'): ?><a class="simple-button primary" href="simple-menu.php?new=1#menu-editor"><i class="fa fa-plus" aria-hidden="true"></i> New menu item</a><?php endif; ?></nav></div>
+<div class="settings-heading"><h1><?= $tab==='menu'?'Menu':($tab==='global'?'Settings':'Global Design') ?></h1><nav class="simple-toolbar"><a class="simple-button" href="dashboard.php">Home</a><?php if($tab==='menu'): ?><a class="simple-button primary" href="simple-menu.php?new=1#menu-editor"><i class="fa fa-plus" aria-hidden="true"></i> New menu item</a><?php endif; ?></nav></div>
 
 <?php if($notice):?><div class="message" role="status"><?= settingsEscape($notice) ?></div><?php endif;?>
 <?php if($error):?><div class="message error" role="alert"><?= settingsEscape($error) ?></div><?php endif;?>
-<?php if($tab==='header'):?>
-<h2>Header photo and tagline</h2><p>Changes apply across the website when you save.</p>
-<form method="post" enctype="multipart/form-data" class="settings-form"><input type="hidden" name="csrf" value="<?= $csrf ?>"><input type="hidden" name="revision" value="<?= settingsEscape($headerRevision) ?>">
-<img class="header-settings-preview" src="../filestore/images/content/<?= settingsEscape($header['image']?:'dj-oli-header-profile-a.jpg') ?>" alt="Current header photograph">
-<label>Tagline<input name="tagline" maxlength="160" value="<?= settingsEscape($header['tagline']) ?>"><small>Leave blank to hide the tagline.</small></label>
-<div class="settings-grid"><label>Replace header photo<input type="file" name="image" accept="image/jpeg,image/png,image/webp"><small>JPEG, PNG or WebP, up to 20 MB and 24 million pixels. A landscape photo works best; the website adds the shape and border.</small></label>
-<label>Image description<input name="image_description" maxlength="256" value="<?= settingsEscape($header['alt']) ?>"><small>Describe the photo for people using screen readers. Leave blank to use the website name.</small></label></div>
-<?php if($header['image']):?><label>Header photo<select name="reset_image"><option value="No">Keep current photo (or use the replacement above)</option><option value="Yes">Restore original photo</option></select></label><?php endif;?>
-<button class="simple-button primary" type="submit">Save header</button></form>
+<?php if($tab==='global'): ?>
+<nav class="settings-tabs" aria-label="Settings tabs"><a class="simple-button" href="simple-settings.php" aria-current="page">Global</a></nav>
+<h2>Global details</h2><p>Contact details, links and the tagline used across the website.</p>
+<form method="post" class="settings-form">
+<input type="hidden" name="csrf" value="<?= $csrf ?>"><input type="hidden" name="revision" value="<?= settingsEscape(SiteImageLibrary::revision(siteGlobalSettings($conn))) ?>">
+<div class="settings-grid">
+<label>Email address<input type="email" name="email" maxlength="254" value="<?= settingsEscape($globalValues['email']) ?>"><small>The public contact email shown in the header and footer.</small></label>
+<label>Mailing list sign-up URL<input name="signup_url" maxlength="2048" value="<?= settingsEscape($globalValues['signup_url']) ?>"><small>Use a full web address or /signup. Leave blank to hide the mailing list link.</small></label>
+<label>Facebook page URL<input type="url" name="facebook_url" maxlength="2048" value="<?= settingsEscape($globalValues['facebook_url']) ?>"><small>Leave blank to hide the Facebook link.</small></label>
+<label>Tagline<input name="tagline" maxlength="160" value="<?= settingsEscape($globalValues['tagline']) ?>"><small>Leave blank to hide the tagline under the logo.</small></label>
+</div><button class="simple-button primary" type="submit">Save global settings</button></form>
+<?php elseif(in_array($tab,['header','background'],true)): ?>
+<?php include __DIR__.'/include/settings-images.php'; ?>
 <?php else:?>
 <p>Items are shown in website order. Move up and Move down stay within the current level. Moving a top-level dropdown also moves its links.</p>
 <ol class="menu-settings-list">
