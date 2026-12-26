@@ -1,0 +1,30 @@
+/* Paint only the content area: header, footer and scroll-control lanes stay clear. */
+.site-page-background {
+    display:flow-root;
+    background-image:var(--site-page-background-image);
+    background-repeat:no-repeat;
+    background-position:center 31%;
+    background-size:cover;
+    background-attachment:fixed;
+}
+.site-page-background .standard-stage-page { background:transparent; }
+/* Show the photo in the gutters and saved spacing between sections, while
+   keeping the existing text surfaces opaque and readable. */
+.site-page-background .standard-stage-sections { background:transparent; }
+.site-page-background .standard-stage-sections > .cms-content-element {
+    background-color:#f3f0ea;
+    background-clip:content-box;
+}
+/* A solid lane also keeps full-width banner images out from behind the controls. */
+body:has(.site-page-background) .site-scroll-tools::before {
+    content:"";
+    position:fixed;
+    top:0;
+    bottom:0;
+    right:0;
+    width:var(--site-scroll-lane,0px);
+    background:#fff;
+    pointer-events:none;
+    z-index:-1;
+}
+html[data-scroll-side="left"] body:has(.site-page-background) .site-scroll-tools::before { right:auto; left:0; }

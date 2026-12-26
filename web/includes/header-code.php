@@ -70,3 +70,5 @@ renderDevelopmentBannerHead();
 
 <!-- END header-code -->
 <?php include __DIR__ . '/password-controls.php'; ?>
+
+<link rel="stylesheet" href="<?= htmlspecialchars(rtrim($baseURL,'/'),ENT_QUOTES,'UTF-8') ?>/css/page-background.css?v=<?= filemtime(__DIR__.'/../css/page-background.css') ?>">

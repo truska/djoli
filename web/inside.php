@@ -32,25 +32,15 @@ $USER = new User($userid, $_SESSION['orderno'] ?? '');
    echo "<div class='pagetopbannerbg'>";
 
    include("includes/header.php");
-   // Code to add BG to below menu
-  // echo "<div class='BgBannger'>";
- //  echo "<div class='container' style='background-color:#fff;'>";
-
- //  echo "<div class='pagebody'> ";
-
- 
+   $pageBackgroundUrl = rtrim($baseURL, '/') . '/filestore/images/content/' . rawurlencode(basename($pageBackground));
+   $pageBackgroundStyle = '--site-page-background-image:url("' . $pageBackgroundUrl . '")';
+   echo '<div class="site-page-background" style="' . htmlspecialchars($pageBackgroundStyle, ENT_QUOTES, 'UTF-8') . '">';
 
    if ($pageLayout) {
       include("includes/" . $pageLayout . "");
    }
 
-  // echo "</div> ";
-
- //  echo "</div> ";
- //  echo "</div> ";
-
-   echo "</div> ";
-
+   echo "</div></div>";
 
    include("includes/footer.php");
 
