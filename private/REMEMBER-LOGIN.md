@@ -1,8 +1,10 @@
 # Seven-day CMS login
 
 The login form offers a compact, unchecked “Stay logged in for 7 days” option.
-It appears once a username is entered or filled by the browser; clearing the
-username hides and unchecks it. This visibility rule does not validate accounts.
+It is hidden only while a valid seven-day login is already enabled in this
+browser. Its visibility does not depend on the username field. A remembered
+browser normally goes straight to the dashboard. Logging out revokes that
+browser's remembered login, so the option is offered again next time.
 The remembered login applies to the current browser only. Password authentication and any enabled two-factor
 verification must complete before a remembered login is issued.
 

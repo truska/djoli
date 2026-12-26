@@ -195,7 +195,6 @@ if (isset($_POST["sbt"])) {
    <script src="/wccms/js/Toast.js"></script>
 <?php require_once __DIR__ . '/../../private/DevelopmentBanner.php'; renderDevelopmentBannerHead(); ?>
 <?php include __DIR__ . '/../includes/password-controls.php'; ?>
-<script src="/wccms/js/login-options.js?v=<?= filemtime(__DIR__ . '/js/login-options.js') ?>" defer></script>
 </head>
 
 <body class="login-body">
@@ -209,7 +208,7 @@ if (isset($_POST["sbt"])) {
             <input type="text" class="form-control" name="username" placeholder="User ID" autocomplete="username" aria-label="User ID" autofocus>
             <input type="password" class="form-control" name="password" placeholder="Password" autocomplete="current-password" aria-label="Password">
 
-            <div class="remember-login-option">
+            <div class="remember-login-option"<?= isset($_SESSION['cms_remember_hash']) && (int) ($_SESSION['cms_remember_until'] ?? 0) > time() ? ' hidden' : '' ?>>
             <label class="stay-logged-in" for="stay-logged-in">
                <input type="checkbox" id="stay-logged-in" name="stay_logged_in" value="1" aria-describedby="stay-logged-in-help">
                <span>Stay logged in for 7 days</span>
