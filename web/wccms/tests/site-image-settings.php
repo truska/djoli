@@ -5,7 +5,7 @@ function imageSettingCheck(bool $ok,string $message): void{if(!$ok)throw new Run
 $db=DB::connection();$root=sys_get_temp_dir().'/djoli-image-settings-'.bin2hex(random_bytes(6)).'/';mkdir($root,0700);
 file_put_contents($root.'one.jpg','fixture');file_put_contents($root.'two.webp','fixture');
 $library=new SiteImageLibrary($db,$root);$before=DB::query('SELECT name,value FROM cms_site_settings ORDER BY name')->fetchAll();
-$beforePreferences=DB::query("SELECT name,value FROM preferences WHERE name IN ('prefEmail','prefMailchimpURL','prefFacebookURL') ORDER BY name")->fetchAll();
+$beforePreferences=DB::query("SELECT name,value FROM preferences WHERE name IN ('prefEmail','prefMailchimpURL','prefFacebookURL','prefAddress1','prefAddress2','prefTown','prefCounty','prefPostcode') ORDER BY name")->fetchAll();
 $one=['id'=>'one','file'=>'one.jpg','name'=>'One','alt'=>'First image','published'=>true];$two=['id'=>'two','file'=>'two.webp','name'=>'Two','alt'=>'Second image','published'=>true];
 $db->beginTransaction();
 try{
@@ -34,5 +34,5 @@ try{
  $empty=siteGlobalSettings($db);imageSettingCheck($empty['signup_url']===''&&$empty['facebook_url']===''&&$empty['tagline']==='','Explicitly empty globals fell back to old content');
 }finally{$db->rollBack();unlink($root.'one.jpg');unlink($root.'two.webp');rmdir($root);}
 imageSettingCheck(DB::query('SELECT name,value FROM cms_site_settings ORDER BY name')->fetchAll()===$before,'Image tests changed settings');
-imageSettingCheck(DB::query("SELECT name,value FROM preferences WHERE name IN ('prefEmail','prefMailchimpURL','prefFacebookURL') ORDER BY name")->fetchAll()===$beforePreferences,'Image tests changed preferences');
+imageSettingCheck(DB::query("SELECT name,value FROM preferences WHERE name IN ('prefEmail','prefMailchimpURL','prefFacebookURL','prefAddress1','prefAddress2','prefTown','prefCounty','prefPostcode') ORDER BY name")->fetchAll()===$beforePreferences,'Image tests changed preferences');
 echo "PASS: empty/single/random backgrounds and headers; unpublished images excluded; last published header protected; descriptions; stale-save detection; global email/links/tagline; safe/blank URLs; unchanged source settings. All fixtures rolled back.\n";

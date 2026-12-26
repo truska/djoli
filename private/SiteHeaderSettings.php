@@ -43,8 +43,20 @@ function sitePickImage(array $settings, ?string $root = null): ?array
 function siteGlobalSettings(PDO $connection, ?array $preferences=null, bool $lock=false): array
 {
     $header=siteHeaderSettings($connection,$lock);
-    if($preferences===null)$preferences=DB::run($connection,"SELECT name,value FROM preferences WHERE name IN ('prefEmail','prefMailchimpURL','prefFacebookURL') ORDER BY name".($lock?' FOR UPDATE':''))->fetchAll(PDO::FETCH_KEY_PAIR);
+    if($preferences===null)$preferences=DB::run($connection,"SELECT name,value FROM preferences WHERE name IN ('prefEmail','prefMailchimpURL','prefFacebookURL','prefAddress1','prefAddress2','prefTown','prefCounty','prefPostcode') ORDER BY name".($lock?' FOR UPDATE':''))->fetchAll(PDO::FETCH_KEY_PAIR);
     $configured=DB::run($connection,"SELECT value FROM cms_site_settings WHERE name='global'".($lock?' FOR UPDATE':''))->fetchColumn()!==false;
     return ['email'=>(string)($preferences['prefEmail'] ?? ''),'signup_url'=>(string)(($preferences['prefMailchimpURL'] ?? '') ?: ($configured?'':'/signup')),
-        'facebook_url'=>(string)(($preferences['prefFacebookURL'] ?? '') ?: ($configured?'':'https://www.facebook.com/oli.peter.545')),'tagline'=>$header['tagline']];
+        'facebook_url'=>(string)(($preferences['prefFacebookURL'] ?? '') ?: ($configured?'':'https://www.facebook.com/oli.peter.545')),'tagline'=>$header['tagline'],
+        'address1'=>(string)($preferences['prefAddress1'] ?? ''),'address2'=>(string)($preferences['prefAddress2'] ?? ''),
+        'town'=>(string)($preferences['prefTown'] ?? ''),'county'=>(string)($preferences['prefCounty'] ?? ''),'postcode'=>(string)($preferences['prefPostcode'] ?? '')];
+}
+
+function siteGlobalAddressLines(array $settings): array
+{
+    $lines=[];
+    foreach(['address1','address2','town','county','postcode'] as $key){
+        $value=trim((string)($settings[$key] ?? ''));
+        if($value!=='')$lines[]=$value;
+    }
+    return $lines;
 }

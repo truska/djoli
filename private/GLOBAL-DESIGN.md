@@ -3,11 +3,15 @@
 The dashboard links to two separate screens:
 
 - Global Design: Header image and Background image tabs.
-- Settings: Global contact email, mailing-list sign-up URL, Facebook URL and tagline.
+- Settings: Global contact email, address, mailing-list sign-up URL, Facebook URL and tagline.
 
 Global details update the existing public preferences (`prefEmail`,
 `prefMailchimpURL`, `prefFacebookURL`) and the header tagline. Clearing a link hides
 its footer action. Existing footer links are retained until the first global save.
+Address 1, Address 2, Town, County and Postcode update their existing preference
+fields. Only nonblank lines appear in the current footer address area; an entirely
+blank address hides that area. The Global page explains that blank fields are not
+shown. Address text is escaped in footer and contact-page output.
 
 ## Image rules
 
@@ -49,6 +53,7 @@ attempts to remove the last header from different browser windows.
 
 ## Verification
 
+    php web/wccms/tests/global-address.php
     php web/wccms/tests/site-image-settings.php
     php web/wccms/tests/site-structure.php
 

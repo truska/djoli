@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__.'/../../private/SiteHeaderSettings.php';
 $footerGlobals=siteGlobalSettings($conn,$prefs);
+$footerAddressLines=siteGlobalAddressLines($footerGlobals);
 
 // The previous footer is preserved as footer-original.php.
 $footerBase = rtrim((string)($baseURL ?? ''), '/');
@@ -20,7 +21,7 @@ $footerReviewText = $footerReview ? footerReviewExcerpt($footerReview) : '';
                 <div class="feature-footer-contact">
                     <p class="feature-footer-label"><?= $footerEscape(getCompanyName($prefs)) ?></p>
                     <h2>Keep in touch<span aria-hidden="true">.</span></h2>
-                    <div class="feature-footer-address"><?= getAddressShort($prefs) ?></div>
+                    <?php if($footerAddressLines): ?><div class="feature-footer-address"><?= implode('<br>',array_map($footerEscape,$footerAddressLines)) ?></div><?php endif; ?>
                     <div class="feature-footer-contact-links">
                         <?php if (getTel1($prefs)): ?><a href="tel:<?= $footerEscape(getTel1Int($prefs)) ?>"><?= $footerEscape(getTel1($prefs)) ?></a><?php endif; ?>
                         <?php if (getEmail($prefs)): ?><a href="mailto:<?= $footerEscape(getEmail($prefs)) ?>"><?= $footerEscape(getEmail($prefs)) ?></a><?php endif; ?>

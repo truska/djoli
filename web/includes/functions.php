@@ -56,30 +56,14 @@ function  getAddressLong($prefs)
 
 	return $prefsAddressLong;
 }
-function  getAddressShort($prefs)
+function getAddressShort($prefs)
 {
-	$prefsAddressShort = '';
-
-	if ($prefs['prefAddress1']) {
-		$prefsAddressShort = $prefs['prefAddress1'];
-	}
-	if ($prefs['prefAddress2']) {
-		$prefsAddressShort = $prefsAddressShort . "<br>" . $prefs['prefAddress2'];
-	}
-	if ($prefs['prefTown']) {
-		$prefsAddressShort = $prefsAddressShort  . "<br>" . $prefs['prefTown'];
-	}
-	if ($prefs['prefCounty']) {
-		$prefsAddressShort = $prefsAddressShort  . "<br>" . $prefs['prefCounty'];
-	}
-	if ($prefs['prefCountry']) {
-		$prefsAddressShort = $prefsAddressShort  . "<br>" . $prefs['prefCountry'];
-	}
-	if ($prefs['prefPostcode']) {
-		$prefsAddressShort = $prefsAddressShort  . "<br>"   . $prefs['prefPostcode'];
-	}
-
-	return $prefsAddressShort;
+    $lines=[];
+    foreach (['prefAddress1','prefAddress2','prefTown','prefCounty','prefCountry','prefPostcode'] as $key) {
+        $value=trim((string)($prefs[$key] ?? ''));
+        if ($value!=='') $lines[]=htmlspecialchars($value,ENT_QUOTES,'UTF-8');
+    }
+    return implode('<br>',$lines);
 }
 function  getAddressList($prefs)
 {

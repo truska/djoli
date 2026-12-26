@@ -77,6 +77,7 @@ $csrf=settingsEscape($_SESSION['structure_csrf']);
 <?php if($tab==='global'): ?>
 <nav class="settings-tabs" aria-label="Settings tabs"><a class="simple-button" href="simple-settings.php" aria-current="page">Global</a></nav>
 <h2>Global details</h2><p>Contact details, links and the tagline used across the website.</p>
+<p>Leave a field blank if you do not want it shown on the website.</p>
 <form method="post" class="settings-form">
 <input type="hidden" name="csrf" value="<?= $csrf ?>"><input type="hidden" name="revision" value="<?= settingsEscape(SiteImageLibrary::revision(siteGlobalSettings($conn))) ?>">
 <div class="settings-grid">
@@ -84,6 +85,14 @@ $csrf=settingsEscape($_SESSION['structure_csrf']);
 <label>Mailing list sign-up URL<input name="signup_url" maxlength="2048" value="<?= settingsEscape($globalValues['signup_url']) ?>"><small>Use a full web address or /signup. Leave blank to hide the mailing list link.</small></label>
 <label>Facebook page URL<input type="url" name="facebook_url" maxlength="2048" value="<?= settingsEscape($globalValues['facebook_url']) ?>"><small>Leave blank to hide the Facebook link.</small></label>
 <label>Tagline<input name="tagline" maxlength="160" value="<?= settingsEscape($globalValues['tagline']) ?>"><small>Leave blank to hide the tagline under the logo.</small></label>
+</div>
+<h3>Address</h3>
+<div class="settings-grid">
+<label>Address 1<input name="address1" maxlength="160" autocomplete="address-line1" value="<?= settingsEscape($globalValues['address1']) ?>"></label>
+<label>Address 2<input name="address2" maxlength="160" autocomplete="address-line2" value="<?= settingsEscape($globalValues['address2']) ?>"></label>
+<label>Town<input name="town" maxlength="96" autocomplete="address-level2" value="<?= settingsEscape($globalValues['town']) ?>"></label>
+<label>County<input name="county" maxlength="96" autocomplete="address-level1" value="<?= settingsEscape($globalValues['county']) ?>"></label>
+<label>Postcode<input name="postcode" maxlength="32" autocomplete="postal-code" value="<?= settingsEscape($globalValues['postcode']) ?>"></label>
 </div><button class="simple-button primary" type="submit">Save global settings</button></form>
 <?php elseif(in_array($tab,['header','background'],true)): ?>
 <?php include __DIR__.'/include/settings-images.php'; ?>

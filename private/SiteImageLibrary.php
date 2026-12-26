@@ -28,6 +28,13 @@ final class SiteImageLibrary
             if(!is_string($input[$key] ?? null))throw new RuntimeException('Please complete the global settings fields.');
             $values[$key]=trim($input[$key]);
         }
+        foreach(['address1'=>160,'address2'=>160,'town'=>96,'county'=>96,'postcode'=>32] as $key=>$maximum){
+            $value=$input[$key] ?? $current[$key];
+            if(!is_string($value))throw new RuntimeException('Enter plain text for the address fields.');
+            $value=trim($value);
+            if(mb_strlen($value)>$maximum || preg_match('/[\r\n\x00]/',$value))throw new RuntimeException('Keep '.ucfirst($key).' on one line, within '.$maximum.' characters.');
+            $values[$key]=$value;
+        }
         if($values['email']!=='' && !filter_var($values['email'],FILTER_VALIDATE_EMAIL))throw new RuntimeException('Enter a valid email address.');
         foreach(['signup_url','facebook_url'] as $key){
             $value=$values[$key];
@@ -37,7 +44,7 @@ final class SiteImageLibrary
             if(strlen($value)>2048 || preg_match('/[\x00-\x20\\\\]/',$value) || (!$local && !$web))throw new RuntimeException('Use a full http or https address'.($key==='signup_url'?' or a website path such as /signup':'').'.');
         }
         if(mb_strlen($values['tagline'])>160)throw new RuntimeException('Keep the tagline within 160 characters.');
-        foreach(['prefEmail'=>'email','prefMailchimpURL'=>'signup_url','prefFacebookURL'=>'facebook_url'] as $name=>$key)DB::run($this->db,'UPDATE preferences SET value=? WHERE name=?',[$values[$key],$name]);
+        foreach(['prefEmail'=>'email','prefMailchimpURL'=>'signup_url','prefFacebookURL'=>'facebook_url','prefAddress1'=>'address1','prefAddress2'=>'address2','prefTown'=>'town','prefCounty'=>'county','prefPostcode'=>'postcode'] as $name=>$key)DB::run($this->db,'UPDATE preferences SET value=? WHERE name=?',[$values[$key],$name]);
         $header=siteHeaderSettings($this->db,true);$header['tagline']=$values['tagline'];
         DB::run($this->db,"UPDATE cms_site_settings SET value=? WHERE name='header'",[json_encode($header,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE)]);
         DB::run($this->db,"INSERT INTO cms_site_settings(name,value) VALUES ('global','{}') ON DUPLICATE KEY UPDATE value=VALUES(value)");
