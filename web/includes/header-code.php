@@ -69,3 +69,4 @@ renderDevelopmentBannerHead();
 ?>
 
 <!-- END header-code -->
+<?php include __DIR__ . '/password-controls.php'; ?>

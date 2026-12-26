@@ -194,6 +194,7 @@ if (isset($_POST["sbt"])) {
    </style>
    <script src="/wccms/js/Toast.js"></script>
 <?php require_once __DIR__ . '/../../private/DevelopmentBanner.php'; renderDevelopmentBannerHead(); ?>
+<?php include __DIR__ . '/../includes/password-controls.php'; ?>
 </head>
 
 <body class="login-body">

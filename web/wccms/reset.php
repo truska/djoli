@@ -106,6 +106,7 @@ if (isset($_POST['repwdSubmit'])) {
    </style>
    <script src="/wccms/js/Toast.js"></script>
 <?php require_once __DIR__ . '/../../private/DevelopmentBanner.php'; renderDevelopmentBannerHead(); ?>
+<?php include __DIR__ . '/../includes/password-controls.php'; ?>
 </head>
 
 <body class="login-body">
@@ -118,9 +119,9 @@ if (isset($_POST['repwdSubmit'])) {
          <div class="login-wrap">
             <p><?php echo $email; ?></p>
             <label for="password1">Write the new password:</label>
-            <input type="text" class="form-control" name="password" placeholder="Secure password" id="password1" autofocus>
+            <input type="password" autocomplete="new-password" class="form-control" name="password" placeholder="Secure password" id="password1" autofocus>
             <label for="repassword">Repeat the password:</label>
-            <input type="password" class="form-control" name="repassword" placeholder="Repeat the password" id="repassword">
+            <input type="password" autocomplete="new-password" class="form-control" name="repassword" placeholder="Repeat the password" id="repassword">
 
             <button class="btn btn-lg btn-login btn-block" type="submit" name="repwdSubmit">Reset password</button>
          </div>

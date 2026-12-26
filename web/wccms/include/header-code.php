@@ -64,3 +64,5 @@ if ($cmsScrollControls): ?>
 <link rel="stylesheet" href="/css/scroll-controls.css?v=<?= filemtime(__DIR__.'/../../css/scroll-controls.css') ?>">
 <link rel="stylesheet" href="css/eye-gaze-scroll.css?v=<?= filemtime(__DIR__.'/../css/eye-gaze-scroll.css') ?>">
 <?php endif; ?>
+
+<?php include __DIR__ . '/../../includes/password-controls.php'; ?>
