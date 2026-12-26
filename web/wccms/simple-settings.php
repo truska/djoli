@@ -4,7 +4,8 @@ if (empty($menuScreen) && ($_GET['tab'] ?? '') === 'menu') {
 }
 ob_start(); $pageType=''; $simpleDashboard=true; $customcss='';
 require 'setting/main-top-files.php';require_once 'controllers/simpleArchive.php'; require 'controllers/siteStructure.php';
-if (!$user || !empty($user['archived']) || !structureAccess($USER->getUserRole(),2,'recordPreferences.php')) { http_response_code(403); exit('You do not have permission to manage website settings.'); }
+$settingsFeature=!empty($menuScreen)?'menu':(!empty($designScreen)?'design':'settings');
+if (!CmsAccess::allowed($conn,$user,$settingsFeature)) { http_response_code(403); exit('You do not have permission to manage website settings.'); }
 function settingsEscape($v): string { return htmlspecialchars((string)$v,ENT_QUOTES,'UTF-8'); }
 $tab=!empty($menuScreen)?'menu':(!empty($designScreen)?(($_GET['tab'] ?? '')==='background'?'background':'header'):'global');
 $menuRoute='simple-menu.php';

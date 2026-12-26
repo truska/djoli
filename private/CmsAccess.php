@@ -27,7 +27,12 @@ final class CmsAccess
         if (in_array($feature,['admin','users','permissions'],true) && !self::isAdmin($account)) return false;
         if (self::isTech($account) || $feature==='admin') return true;
         $value=DB::run($db,'SELECT allowed FROM cms_dashboard_access WHERE role_name=? AND feature=?',[$account['userrole'],$feature])->fetchColumn();
-        return $value===false || (bool)$value;
+        if ($value!==false) return (bool)$value;
+        // Unconfigured settings tools retain the original preferences permission.
+        if (in_array($feature,['menu','design','settings'],true)) {
+            return (bool)DB::run($db,"SELECT m.id FROM `cms_admin-menu` m JOIN cms_userrole required_role ON required_role.name=m.userrole JOIN cms_userrole account_role ON account_role.name=? WHERE m.form=2 AND m.url='recordPreferences.php' AND m.showonweb='Yes' AND required_role.level<=account_role.level LIMIT 1",[$account['userrole']])->fetchColumn();
+        }
+        return true;
     }
     public static function requiresTech(string $script): bool
     {

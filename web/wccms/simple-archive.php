@@ -3,7 +3,7 @@ ob_start();$pageType='';$simpleDashboard=true;$customcss='';
 require 'setting/main-top-files.php';require 'controllers/simpleArchive.php';
 if($_SERVER['REQUEST_METHOD']!=='POST'){http_response_code(405);header('Allow: POST');exit('Use an Archive button to archive an item.');}
 $kind=is_string($_POST['kind'] ?? null)?$_POST['kind']:'';
-if(!$user || !cmsArchiveCan($conn,$USER->getUserRole(),$kind)){http_response_code(403);exit('You do not have permission to archive this item.');}
+if(!$user || !cmsArchiveCan($conn,$USER->getUserRole(),$kind,$user)){http_response_code(403);exit('You do not have permission to archive this item.');}
 $return=cmsArchiveReturn(is_string($_POST['return'] ?? null)?$_POST['return']:'');
 try{
     if(!is_string($_POST['csrf'] ?? null)||empty($_SESSION['simple_archive_csrf'])||!hash_equals($_SESSION['simple_archive_csrf'],$_POST['csrf']))throw new RuntimeException('This request expired. Refresh the list and try again.');

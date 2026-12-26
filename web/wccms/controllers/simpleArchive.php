@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__.'/../../../private/CmsAccess.php';
 /** Archive configuration is deliberately closed: submitted table names are never used. */
 function cmsArchiveKinds(): array
 {
@@ -11,8 +12,9 @@ function cmsArchiveKinds(): array
         'menu'=>['table'=>'menu','form'=>2,'url'=>'recordPreferences.php','label'=>'menu item'],
     ];
 }
-function cmsArchiveCan(PDO $db,array $role,string $kind): bool
+function cmsArchiveCan(PDO $db,array $role,string $kind,?array $account=null): bool
 {
+    if ($kind==='menu') return CmsAccess::allowed($db,$account,'menu');
     $config=cmsArchiveKinds()[$kind] ?? null;
     return $config && (bool)DB::run($db,"SELECT m.id FROM `cms_admin-menu` m JOIN cms_userrole r ON r.name=m.userrole WHERE m.form=? AND m.url=? AND m.showonweb='Yes' AND m.archived=0 AND r.level<=? LIMIT 1",[$config['form'],$config['url'],(int)($role['level'] ?? -1)])->fetchColumn();
 }
@@ -39,8 +41,8 @@ function cmsArchiveReturn(string $url): string
 }
 function cmsArchiveButton(string $kind,array $row,string $return,string $name=''): string
 {
-    global $conn,$USER;
-    if(!cmsArchiveCan($conn,$USER->getUserRole(),$kind))return '';
+    global $conn,$USER,$user;
+    if(!cmsArchiveCan($conn,$USER->getUserRole(),$kind,$user))return '';
     // Joined listing columns are excluded from the revision by loading the canonical record.
     $table=cmsArchiveKinds()[$kind]['table'];
     $source=DB::run($conn,"SELECT * FROM `$table` WHERE id=? AND archived=0",[$row['id']])->fetch();

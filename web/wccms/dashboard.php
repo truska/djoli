@@ -10,7 +10,7 @@ $pageType = '' ; // Used to prevent controller/formField.php from Loading on Pre
 include('setting/main-top-files.php');
 require_once __DIR__.'/controllers/siteStructure.php';
 $cmsIsTech=CmsAccess::isTech($user);
-$cmsCanSettings=structureAccess($USER->getUserRole() ?? [],2,'recordPreferences.php');
+$cmsCanMenu=CmsAccess::allowed($conn,$user,'menu');
 ?>
 
 <!DOCTYPE html>
@@ -100,11 +100,9 @@ $cmsCanSettings=structureAccess($USER->getUserRole() ?? [],2,'recordPreferences.
 <?php if(CmsAccess::allowed($conn,$user,'blogs')): ?>                                                   <a class="dashboard-action" href="simple-blogs.php"><i class="fa fa-newspaper" aria-hidden="true"></i> Blogs</a><?php endif; ?>
 <?php if(CmsAccess::allowed($conn,$user,'announcements')): ?>                                                   <a class="dashboard-action" href="simple-announcements.php"><i class="fa fa-bullhorn" aria-hidden="true"></i> Announcements</a><?php endif; ?>
 <?php if(CmsAccess::allowed($conn,$user,'mixes')): ?>                                                   <a class="dashboard-action" href="simple-mixes.php"><i class="fa fa-headphones" aria-hidden="true"></i> Mixes</a><?php endif; ?>
-                                                   <?php if ($cmsCanSettings): ?>
                                                    <?php if(CmsAccess::allowed($conn,$user,'menu')): ?><button class="dashboard-action" type="button" id="open-menu-confirm" aria-haspopup="dialog" aria-controls="menu-confirm"><i class="fa fa-list" aria-hidden="true"></i> Menu</button><?php endif; ?>
 <?php if(CmsAccess::allowed($conn,$user,'design')): ?>                                                   <a class="dashboard-action" href="simple-design.php"><i class="fa fa-images" aria-hidden="true"></i> Global Design</a><?php endif; ?>
 <?php if(CmsAccess::allowed($conn,$user,'settings')): ?>                                                   <a class="dashboard-action" href="simple-settings.php"><i class="fa fa-gear" aria-hidden="true"></i> Settings</a><?php endif; ?>
-                                                   <?php endif; ?>
                                                    <?php if(CmsAccess::isAdmin($user)): ?><a class="dashboard-action" href="simple-admin.php"><i class="fa fa-user-shield" aria-hidden="true"></i> Admin</a><?php endif; ?>
                                                </div>
                                            </div>
@@ -203,7 +201,7 @@ $cmsCanSettings=structureAccess($USER->getUserRole() ?? [],2,'recordPreferences.
             </div>
          </section>
       </section>
-      <?php if ($cmsCanSettings): ?>
+      <?php if ($cmsCanMenu): ?>
       <dialog id="menu-confirm" aria-labelledby="menu-confirm-title" aria-describedby="menu-confirm-description">
           <h2 id="menu-confirm-title">Open menu management?</h2>
           <p id="menu-confirm-description">The menu controls how people find their way around the website. Are you sure you want to continue?</p>
