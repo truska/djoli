@@ -14,7 +14,7 @@
 #site-cookie-status:empty, #site-cookie-storage-message:empty { display:none; }
 @media(max-width:575px) { .site-cookie-banner { padding:18px 16px; } .site-cookie-actions { gap:14px; } }
 
-body:has(.site-cookie-banner:not([hidden])) { padding-bottom:80dvh; }
+/* The fixed banner overlays the footer; it does not reserve page space. */
 
 #site-cookie-settings { background:transparent; color:#fff; border-color:transparent; font-size:.9rem; font-weight:400; text-decoration:none; }
 #site-cookie-settings:hover { color:#f99d25; background:transparent; }
