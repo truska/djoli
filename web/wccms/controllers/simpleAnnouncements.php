@@ -28,6 +28,7 @@ function saveSuperAnnouncement(PDO $conn, int $id, array $input, string $revisio
 function saveAnnouncement(PDO $conn, int $id, array $input, string $revision, string $type): int
 {
     if (!in_array($type, ['announcement','super'], true)) { throw new RuntimeException('Please choose an announcement type.'); }
+    if ($type === 'super') { $input['status'] = 'show'; }
     $values = superAnnouncementValues($input, $type === 'super' && is_string($input['heading'] ?? null) && trim($input['heading']) !== '');
     {
         foreach (['heading'=>128, 'shortheading'=>32] as $key=>$limit) {
@@ -55,13 +56,13 @@ function announcementList(PDO $conn, string $type, int $page=1, int $pageSize=24
     $offset=(max(1,$page)-1)*$pageSize;
     return DB::run($conn,'SELECT * FROM announcement WHERE announcement_type=? AND archived=0 ORDER BY showfrom DESC,sort ASC,id DESC LIMIT '.$pageSize.' OFFSET '.$offset,[$type])->fetchAll();
 }
-/** The date range stays intact; publishing enables both visibility flags. */
+/** Publication is independent of the normal bar's initial expanded/collapsed state. */
 function publishAnnouncement(PDO $conn, int $id, string $published, string $type): void
 {
     if (!in_array($type,['announcement','super'],true) || !in_array($published,['Yes','No'],true)) throw new RuntimeException('Please choose a valid announcement and publication status.');
     $record=DB::run($conn,'SELECT id FROM announcement WHERE id=? AND announcement_type=? AND archived=0 FOR UPDATE',[$id,$type])->fetch();
     if (!$record) throw new RuntimeException('This announcement is no longer available in this tab.');
-    DB::run($conn,'UPDATE announcement SET showonweb=?,status=? WHERE id=? AND announcement_type=? AND archived=0',[$published,$published==='Yes'?'show':'hide',$id,$type]);
+    DB::run($conn,'UPDATE announcement SET showonweb=? WHERE id=? AND announcement_type=? AND archived=0',[$published,$id,$type]);
 }
 
 function announcementListState(PDO $conn, string $type, int $page, int $pageSize=24): array

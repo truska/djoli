@@ -1,0 +1,19 @@
+.prompt-table { width:100%; table-layout:fixed; background:#fff; }
+.prompt-table th:last-child { width:180px; }
+.prompt-table h2 { font-size:22px; font-weight:700; margin:4px 0 16px; overflow-wrap:anywhere; }
+.prompt-table > tbody > tr > td { padding:24px 18px; vertical-align:top; border-bottom:2px solid #c5d1db; }
+.prompt-text { white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.6; }
+.prompt-actions { display:flex; flex-direction:column; align-items:stretch; gap:12px; }
+.prompt-copy-status { color:#245b32; font-weight:600; }
+.prompt-search { align-items:center; margin:8px 0; }
+.prompt-search input { min-height:52px; max-width:100%; padding:10px; border:1px solid #7a8995; border-radius:5px; }
+.prompt-search input:focus-visible { outline:3px solid #174ea6; outline-offset:3px; }
+.ai-prompts #prompt-editor { scroll-margin-top:110px; }
+.ai-prompts textarea { margin-bottom:24px; }
+.prompt-table tr[id] { scroll-margin-top:110px; }
+@media(max-width:600px) {
+    .prompt-table th:last-child { width:124px; }
+    .prompt-table > tbody > tr > td { padding:16px 8px; }
+    .simple-pages .prompt-actions .simple-button { padding:12px 8px; font-size:16px; }
+    .prompt-search input { width:100%; }
+}

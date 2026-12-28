@@ -3,7 +3,8 @@
 require_once __DIR__.'/blog-index-cards.php';
 $relatedArticleRoute=($segs[0] ?? '')==='dj-oli-blog' && isset($segs[1]) && $segs[1]!=='';
 $relatedExcludeId=(int)($relatedBlogExcludeId ?? ($relatedArticleRoute?($segs[1] ?? 0):0));
-if($relatedArticleRoute && ($relatedExcludeId<1 || !DB::run($conn,"SELECT id FROM blog WHERE id=? AND showonweb='Yes' AND archived=0",[$relatedExcludeId])->fetchColumn()))return;
+require_once __DIR__.'/../../private/CmsPreview.php';
+if($relatedArticleRoute && ($relatedExcludeId<1 || !CmsPreview::record($conn,'blog',$relatedExcludeId)))return;
 $relatedPosts=publicBlogRelatedPosts($conn,$relatedExcludeId);
 if(!$relatedPosts)return;
 $relatedBase=rtrim((string)($baseURL ?? ''),'/');

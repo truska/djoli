@@ -63,3 +63,26 @@ existing feature access; Admin functions remain restricted to Admin and Tech.
 Ensure the live PHP service can read deployed application files, including
 `web/wccms/simple-admin.php`. Git does not preserve filesystem ACLs. The Admin
 link appears after Settings at the end of the dashboard task menu.
+
+## AI Prompts and private blog previews (28 December 2026)
+
+Before opening AI Prompts on an installation receiving this release, run:
+
+```sh
+php web/wccms/migrations/20261228-ai-prompts.php --apply
+```
+
+This creates the empty prompt library without changing existing site content.
+Admins and Tech can manage prompts; enabled users can search and copy them.
+Permissions can be adjusted through Admin's menu access controls.
+
+Private blog previews need no database migration. Editors save their blog, then
+use Preview blog to inspect the saved version before publishing. Access requires
+a current CMS account with blog-edit permissions; preview URLs are not public
+share links. See `web/wccms/BLOG-PREVIEW.md` for the shared preview architecture.
+
+Git does not preserve the server ACLs applied during development. Check that the
+site PHP account and web server can read all new runtime files and traverse their
+parent directories, including `private/CmsPreview.php`, `web/preview.php`, and
+the AI Prompts PHP, CSS and JavaScript files. Use the deployment server's account
+names. The development checks and accounts are documented in `web/AGENTS.md`.

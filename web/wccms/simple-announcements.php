@@ -101,11 +101,15 @@ if (!$editing) {
 <label for="<?= $key ?>"><?= $label ?></label><input type="color" id="<?= $key ?>" name="<?= $key ?>" value="<?= announcementEscape($values[$key]) ?>" required>
 <?php endforeach; ?></div>
 <div class="editor-panel"><h2>Dates and visibility</h2>
-<p class="field-help">The announcement appears within these dates, when Status is Show and Show on web is Yes. If several qualify, the earliest start date appears first, then the lowest sort order.</p>
+<p class="field-help">The announcement appears within these dates when Publish is Yes. If several qualify, the earliest start date appears first, then the lowest sort order.</p>
 <?php foreach (['showfrom'=>'Show from','showto'=>'Show to'] as $key=>$label): ?>
 <label for="<?= $key ?>"><?= $label ?></label><input type="date" id="<?= $key ?>" name="<?= $key ?>" value="<?= announcementEscape($values[$key]) ?>" required>
 <?php endforeach; ?>
-<?php foreach (['status'=>['Status',['hide'=>'Hide','show'=>'Show']], 'showonweb'=>['Show on web',['No'=>'No','Yes'=>'Yes']]] as $key=>[$label,$options]): ?>
+<?php if ($type==='announcement'): ?>
+<label for="status">Display on page load</label><p class="field-help" id="status-help">Show starts the published bar expanded. Hide starts it collapsed, with the short heading still visible. Visitors can expand or collapse it.</p>
+<select id="status" name="status" aria-describedby="status-help"><?php foreach (['show'=>'Show — expanded','hide'=>'Hide — collapsed'] as $value=>$display): ?><option value="<?= $value ?>" <?= $values['status']===$value?'selected':'' ?>><?= $display ?></option><?php endforeach; ?></select>
+<?php endif; ?>
+<?php foreach (['showonweb'=>['Publish',['No'=>'No','Yes'=>'Yes']]] as $key=>[$label,$options]): ?>
 <label for="<?= $key ?>"><?= $label ?></label><select id="<?= $key ?>" name="<?= $key ?>"><?php foreach ($options as $value=>$display): ?><option value="<?= $value ?>" <?= $values[$key]===$value?'selected':'' ?>><?= $display ?></option><?php endforeach; ?></select>
 <?php endforeach; ?>
 <label for="sort">Sort order</label><input type="number" id="sort" name="sort" min="0" max="2147483647" value="<?= announcementEscape($values['sort']) ?>" required>
@@ -117,7 +121,7 @@ if (!$editing) {
 <?= renderCmsListPagination($label.' pages top',$listPage,$listState['pages'],static fn($number)=>$baseListUrl.'&p='.$number) ?></div>
 <?php if (!$announcements): ?><p>No <?= $label ?>s yet. Choose New <?= $label ?> to create one.</p><?php endif; ?>
 <?php foreach ($announcements as $item):
-    $published=$item['status']==='show' && $item['showonweb']==='Yes';
+    $published=$item['showonweb']==='Yes';
     $active=$published && $item['showfrom']<=date('Y-m-d') && $item['showto']>=date('Y-m-d');
     $state=$active?'Active':($published?($item['showfrom']>date('Y-m-d')?'Scheduled':'Expired'):'Not active');
 ?>

@@ -2,7 +2,8 @@
 // A second, independently selectable blog design, sharing the image/video renderer.
 if(empty($segs[1])){include __DIR__.'/content-blog-home.php';return;}
 $stageId=filter_var($segs[1],FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);
-$stageArticle=DB::query("SELECT * FROM blog WHERE id=? AND showonweb='Yes' AND archived=0",[$stageId ?: 0])->fetch();
+require_once __DIR__.'/../../private/CmsPreview.php';
+$stageArticle=CmsPreview::record(DB::connection(), 'blog', (int)($stageId ?: 0));
 if(!$stageArticle){if(!headers_sent())http_response_code(404);echo '<p>Blog post not found.</p>';return;}
 require_once __DIR__.'/blog-images.php';
 require_once __DIR__.'/blog-layout-components.php';

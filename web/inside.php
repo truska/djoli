@@ -1,5 +1,5 @@
 <?php
-session_start();
+if (session_status() === PHP_SESSION_NONE) { session_start(); }
 
 require_once(dirname(__FILE__) . '/setting/main-top-files.php');
 
@@ -28,6 +28,9 @@ $USER = new User($userid, $_SESSION['orderno'] ?? '');
 </head>
 
 <body>
+   <?php if (class_exists('CmsPreview', false) && CmsPreview::active()): ?>
+   <aside class="cms-preview-notice" aria-label="Private preview"><strong>Private preview</strong> · Latest saved version. This preview is only available to authorised CMS editors. <a href="<?= htmlspecialchars($preview['editor'], ENT_QUOTES, 'UTF-8') ?>">Back to blog editor</a></aside>
+   <?php endif; ?>
    <?php
    echo "<div class='pagetopbannerbg'>";
 

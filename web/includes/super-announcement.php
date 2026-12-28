@@ -2,7 +2,7 @@
 // The public controller identifies the configured homepage, including its slug URL.
 if (($homePage ?? 'No') !== 'Yes') { return; }
 $superAnnouncement = DB::run($conn, "SELECT * FROM announcement
-    WHERE announcement_type='super' AND showonweb='Yes' AND status='show'
+    WHERE announcement_type='super' AND showonweb='Yes'
     AND archived=0 AND showfrom<=? AND showto>=?
     ORDER BY showfrom ASC, sort ASC, id ASC LIMIT 1", [date('Y-m-d'), date('Y-m-d')])->fetch();
 if (!$superAnnouncement) { return; }

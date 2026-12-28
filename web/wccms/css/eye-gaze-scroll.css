@@ -1,7 +1,7 @@
 /* CMS-only positioning; appearance and behaviour are shared with public pages. */
 :root { --cms-scroll-lane:112px; }
 body:has(.site-scroll-tools) #main-content { margin-right:var(--cms-scroll-lane); }
-body:has(.site-scroll-tools) .section-save-dock { right:calc(var(--cms-scroll-lane) + 24px); max-width:calc(100vw - var(--cms-scroll-lane) - 48px); }
+body:has(.site-scroll-tools) .section-save-dock { right:calc(var(--cms-scroll-lane) + 40px); max-width:calc(100vw - var(--cms-scroll-lane) - 80px); }
 .site-scroll-tools { --scroll-controls-top:var(--cms-scroll-top,96px); --scroll-controls-z:1390; }
 body.modal-open .site-scroll-tools,
 body:has(.tox-fullscreen) .site-scroll-tools { visibility:hidden; }
@@ -14,7 +14,7 @@ body:has(.tox-fullscreen) .site-scroll-tools { visibility:hidden; }
    same clear lane on the left, including when its navigation menu is open. */
 html[data-scroll-side="left"] body:has(.site-scroll-tools) { padding-left:var(--cms-scroll-lane) !important; }
 html[data-scroll-side="left"] body:has(.site-scroll-tools) #main-content { margin-right:0; }
-html[data-scroll-side="left"] body:has(.site-scroll-tools) .section-save-dock { right:24px; }
+html[data-scroll-side="left"] body:has(.site-scroll-tools) .section-save-dock { right:40px; }
 
 @media(min-width:769px) {
     html[data-scroll-side="left"] body:has(.site-scroll-tools) #sidebar { left:var(--cms-scroll-lane); }

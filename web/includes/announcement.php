@@ -13,7 +13,6 @@ $selectannouncement = "
     SELECT *
     FROM `announcement`
     WHERE `announcement_type` = 'announcement' AND `showonweb` = 'Yes'
-    AND `status` = 'show'
     AND `archived` = 0
     AND `showfrom` <= '$today'
     AND `showto` >= '$today'
@@ -35,6 +34,10 @@ if ($queryannouncement && ($queryannouncement)->rowCount() > 0) {
     $bgcolor   = !empty($rowannouncement['bgcolor']) ? $rowannouncement['bgcolor'] : $announcementBgDefault;
     $textcolor = !empty($rowannouncement['textcolor']) ? $rowannouncement['textcolor'] : $announcementTextDefault;
 
+    $initiallyExpanded = $rowannouncement['status'] === 'show';
+    $expandedAttribute = $initiallyExpanded ? 'true' : 'false';
+    $collapseClass = $initiallyExpanded ? 'collapse show' : 'collapse';
+
     $collapseId = "announcementCollapse-" . $rowannouncement['id'];
 
     echo '<link rel="stylesheet" href="'.htmlspecialchars(rtrim($baseURL,'/'),ENT_QUOTES,'UTF-8').'/css/announcement-bar.css?v='.filemtime(__DIR__.'/../css/announcement-bar.css').'">';
@@ -48,7 +51,7 @@ if ($queryannouncement && ($queryannouncement)->rowCount() > 0) {
                     type='button'
                     data-bs-toggle='collapse'
                     data-bs-target='#{$collapseId}'
-                    aria-expanded='false'
+                    aria-expanded='{$expandedAttribute}'
                     aria-controls='{$collapseId}'
                     style='background: {$bgcolor}; color: {$textcolor};'
                 >";
@@ -59,7 +62,7 @@ if ($queryannouncement && ($queryannouncement)->rowCount() > 0) {
             echo "</button>";
 
             // Expanded content
-            echo "<div class='collapse' id='{$collapseId}'>";
+            echo "<div class='{$collapseClass}' id='{$collapseId}'>";
                 echo "<div class='announcement-content py-4'>";
 
                     echo "<div class='row align-items-center'>";

@@ -6666,8 +6666,8 @@ header.blue-bg .search:focus {
 /* START CUSTOM CSS BUTTONS */
 .button-fixed-right-bottom {
     position: fixed;
-    bottom: 0;
-    right: 2%;
+    bottom: 40px;
+    right: 40px;
     z-index: 9999;
 }
 /* END CUSTOM CSS BUTTONS */
@@ -6682,3 +6682,7 @@ header.blue-bg .search:focus {
 .header .admin-home-button:hover { color:#173f5a; background:#e8f2fa; }
 .header .admin-home-button:focus-visible { outline:3px solid #174ea6; outline-offset:4px; }
 .header a.logo { text-transform:none; margin-top:21px; }
+
+.button-fixed-right-bottom .btn-success { background: #c62828; border-color: #c62828; color: #fff; }
+.button-fixed-right-bottom .btn-success:hover,
+.button-fixed-right-bottom .btn-success:focus { background: #a51f1f; border-color: #a51f1f; color: #fff; }

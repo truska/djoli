@@ -12,7 +12,7 @@ if ($_SERVER['REQUEST_METHOD']==='POST') {
         $conn->beginTransaction();
         if ($tab==='permissions') {
             foreach (['User','Admin'] as $role) foreach(CmsAccess::features() as $key=>$label) {
-                if($role==='User' && in_array($key,['users','permissions'],true)) continue;
+                if($role==='User' && in_array($key,['users','permissions','ai_prompts_manage'],true)) continue;
                 DB::run($conn,'INSERT INTO cms_dashboard_access(role_name,feature,allowed) VALUES(?,?,?) ON DUPLICATE KEY UPDATE allowed=VALUES(allowed)',[$role,$key,isset($_POST['access'][$role][$key])?1:0]);
             }
         } else {
@@ -55,7 +55,7 @@ if($tab==='users' && CmsAccess::allowed($conn,$user,'users') && !empty($_GET['ed
 <h2>Menu access rights</h2><p>Choose which dashboard and Admin functions each role can open. Existing feature permissions still apply. Admin is restricted to Admin and Tech. Tech retains access to all functions.</p>
 <form method="post"><input type="hidden" name="csrf" value="<?=adminEscape($_SESSION['admin_csrf'])?>">
 <table class="table"><thead><tr><th scope="col">Function</th><th scope="col">User</th><th scope="col">Admin</th></tr></thead><tbody>
-<?php foreach(CmsAccess::features() as $key=>$label):?><tr><th scope="row"><?=adminEscape($label)?></th><?php foreach(['User','Admin'] as $role):?><td><?php if($role==='User' && in_array($key,['users','permissions'],true)):?>Unavailable<?php else:?><input type="checkbox" name="access[<?=$role?>][<?=$key?>]" aria-label="<?=adminEscape($role.': '.$label)?>" <?=CmsAccess::allowed($conn,['userrole'=>$role,'archived'=>0],$key)?'checked':''?>><?php endif;?></td><?php endforeach;?></tr><?php endforeach;?></tbody></table><button class="simple-button primary">Save access rights</button></form>
+<?php foreach(CmsAccess::features() as $key=>$label):?><tr><th scope="row"><?=adminEscape($label)?></th><?php foreach(['User','Admin'] as $role):?><td><?php if($role==='User' && in_array($key,['users','permissions','ai_prompts_manage'],true)):?>Unavailable<?php else:?><input type="checkbox" name="access[<?=$role?>][<?=$key?>]" aria-label="<?=adminEscape($role.': '.$label)?>" <?=CmsAccess::allowed($conn,['userrole'=>$role,'archived'=>0],$key)?'checked':''?>><?php endif;?></td><?php endforeach;?></tr><?php endforeach;?></tbody></table><button class="simple-button primary">Save access rights</button></form>
 <?php else:?>
 <h2>Users</h2><p>Create users, edit their details and role, or disable their access. New users can use the existing email sign-in or password reset on the login screen.</p>
 <table class="table"><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Action</th></tr></thead><tbody>

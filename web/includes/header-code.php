@@ -1,6 +1,10 @@
 <!-- START header-code [DJO] -->
 
 <meta charset="UTF-8">
+<?php if (class_exists('CmsPreview', false) && CmsPreview::active()): ?>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="stylesheet" href="/css/cms-preview.css?v=<?= filemtime(__DIR__.'/../css/cms-preview.css') ?>">
+<?php endif; ?>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 

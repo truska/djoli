@@ -63,6 +63,7 @@ if (isset($user)) {
       'simple-mixes.php','simple-mix.php'=>'mixes',
       'simple-announcements.php'=>'announcements',
       'simple-menu.php'=>'menu','simple-design.php'=>'design','simple-settings.php'=>'settings',
+      'simple-ai-prompts.php'=>'ai_prompts',
       'simple-admin.php'=>'admin',default=>null
    };
    if ($feature && !CmsAccess::allowed($conn,$user,$feature)) { http_response_code(403); exit('You do not have permission to access this function.'); }

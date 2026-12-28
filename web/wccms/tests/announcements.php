@@ -34,11 +34,11 @@ try {
         $original=DB::query('SELECT * FROM announcement WHERE id=?',[$target])->fetch();
         publishAnnouncement($conn,$target,'Yes',$type);
         $published=DB::query('SELECT * FROM announcement WHERE id=?',[$target])->fetch();
-        checkAnnouncement($published['showonweb']==='Yes' && $published['status']==='show','Publishing did not enable both visibility flags');
+        checkAnnouncement($published['showonweb']==='Yes' && $published['status']===$original['status'],'Publishing changed initial display state');
         foreach (['text','heading','shortheading','showfrom','showto','bgcolor','textcolor','sort'] as $field) checkAnnouncement($published[$field]===$original[$field],'Publishing changed '.$field);
         publishAnnouncement($conn,$target,'No',$type);
         $hidden=DB::query('SELECT * FROM announcement WHERE id=?',[$target])->fetch();
-        checkAnnouncement($hidden['showonweb']==='No' && $hidden['status']==='hide','Unpublishing failed');
+        checkAnnouncement($hidden['showonweb']==='No' && $hidden['status']===$original['status'],'Unpublishing changed initial display state');
         foreach (['bad',''] as $bad) { try { publishAnnouncement($conn,$target,$bad,$type); throw new LogicException('Invalid publication status accepted'); } catch (RuntimeException $e) {} }
         try { publishAnnouncement($conn,$target,'Yes',$type==='super'?'announcement':'super'); throw new LogicException('Cross-tab publication accepted'); } catch (RuntimeException $e) {}
         $newest=saveAnnouncement($conn,0,array_replace($barInput,['showfrom'=>'2030-01-01','showto'=>'2031-01-01']),'',$type);
@@ -48,6 +48,28 @@ try {
         checkAnnouncement(!in_array((string)$newest,array_column(announcementList($conn,$type),'id'),true),'Archived announcement listed');
         try { publishAnnouncement($conn,$newest,'Yes',$type); throw new LogicException('Archived announcement published'); } catch (RuntimeException $e) {}
     }
+    // Only publication and dates determine whether either type renders.
+    DB::query('UPDATE announcement SET showonweb=?', ['No']);
+    $baseURL=''; $homePage='Yes';
+    $render = static function(string $file) use ($conn,$baseURL,$homePage): string {
+        ob_start(); include __DIR__.'/../../includes/'.$file; return ob_get_clean();
+    };
+    foreach (['show','hide'] as $initial) {
+        DB::query('UPDATE announcement SET status=?,showonweb=?,showfrom=?,showto=? WHERE id=?',[$initial,'Yes',date('Y-m-d'),date('Y-m-d'),$newBar]);
+        $html=$render('announcement.php');
+        checkAnnouncement(str_contains($html, "id='announcementCollapse-".$newBar."'"),'Published bar missing for '.$initial);
+        checkAnnouncement(str_contains($html, "aria-expanded='".($initial==='show'?'true':'false')."'"),'Incorrect initial aria-expanded state');
+        checkAnnouncement(str_contains($html, "class='".($initial==='show'?'collapse show':'collapse')."' id='announcementCollapse-".$newBar."'"),'Incorrect initial collapse class');
+        publishAnnouncement($conn,$newBar,'No','announcement');
+        checkAnnouncement(!str_contains($render('announcement.php'), "id='announcementCollapse-".$newBar."'"),'Unpublished bar rendered');
+    }
+    DB::query('UPDATE announcement SET status=?,showonweb=?,showfrom=?,showto=? WHERE id=?',['hide','Yes',date('Y-m-d'),date('Y-m-d'),$id]);
+    checkAnnouncement(str_contains($render('super-announcement.php'),'id="super-announcement"'),'Legacy hidden status blocked published Super announcement');
+    publishAnnouncement($conn,$id,'No','super');
+    checkAnnouncement(!str_contains($render('super-announcement.php'),'id="super-announcement"'),'Unpublished Super announcement rendered');
+    $superWithoutStatus=$input; unset($superWithoutStatus['status']);
+    $newSuper=saveSuperAnnouncement($conn,0,$superWithoutStatus,'');
+    checkAnnouncement(DB::query('SELECT status FROM announcement WHERE id=?',[$newSuper])->fetchColumn()==='show','Super save did not normalise unused status');
     foreach (['announcement','super'] as $type) {
         for($i=0;$i<25;$i++) saveAnnouncement($conn,0,array_replace($barInput,['heading'=>'Pagination test '.$i,'showfrom'=>'2032-01-01','showto'=>'2033-01-01']),'',$type);
         $first=announcementListState($conn,$type,1);$second=announcementListState($conn,$type,2);

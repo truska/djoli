@@ -25,9 +25,8 @@ if (empty($segs[1])) {
     return;
 }
 $blogId = filter_var($segs[1], FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
-$queryblog = DB::query("SELECT * FROM blog WHERE id = ? AND showonweb = 'Yes' AND archived = 0", [$blogId ?: 0]);
-$numblog = $queryblog->rowCount();
-$rowblog = $queryblog->fetch();
+require_once __DIR__.'/../../private/CmsPreview.php';
+$rowblog=CmsPreview::record(DB::connection(), 'blog', (int)($blogId ?: 0));
 if (!$rowblog) {
     if (!headers_sent()) { http_response_code(404); }
     echo '<p>Blog post not found.</p>';

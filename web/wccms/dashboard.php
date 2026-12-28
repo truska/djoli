@@ -104,6 +104,7 @@ $cmsCanMenu=CmsAccess::allowed($conn,$user,'menu');
 <?php if(CmsAccess::allowed($conn,$user,'design')): ?>                                                   <a class="dashboard-action" href="simple-design.php"><i class="fa fa-images" aria-hidden="true"></i> Global Design</a><?php endif; ?>
 <?php if(CmsAccess::allowed($conn,$user,'settings')): ?>                                                   <a class="dashboard-action" href="simple-settings.php"><i class="fa fa-gear" aria-hidden="true"></i> Settings</a><?php endif; ?>
                                                    <?php if(CmsAccess::isAdmin($user)): ?><a class="dashboard-action" href="simple-admin.php"><i class="fa fa-user-shield" aria-hidden="true"></i> Admin</a><?php endif; ?>
+<?php if(CmsAccess::allowed($conn,$user,'ai_prompts')): ?><a class="dashboard-action" href="simple-ai-prompts.php"><i class="fa fa-copy" aria-hidden="true"></i> AI Prompts</a><?php endif; ?>
                                                </div>
                                            </div>
                                            <?php if ($cmsIsTech): ?>
