@@ -27,7 +27,7 @@
 .feature-header a:focus-visible, .feature-header button:focus-visible { outline:3px solid #f99d25; outline-offset:3px; box-shadow:none; }
 .feature-header-skip { position:absolute; left:20px; top:-300px; z-index:1060; padding:16px 24px; background:#fff; color:#172137; font-size:1rem; font-weight:700; }
 .feature-header-skip:focus { position:fixed; top:48px; }
-@media(min-width:992px) { .feature-header .navbar-toggler { display:none; } .feature-header .navbar-nav { width:100%; justify-content:space-between; } }
+@media(min-width:992px) { .feature-header .feature-header-message { font-size:2rem; } .feature-header .navbar-toggler { display:none; } .feature-header .navbar-nav { width:100%; justify-content:space-between; } }
 @media(max-width:991px) {
     .feature-header-top { grid-template-columns:minmax(0,1fr) minmax(0,240px); gap:28px; padding:28px; }
     .feature-header .navbar-collapse { width:100%; }
